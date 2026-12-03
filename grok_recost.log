@@ -1,0 +1,8 @@
+subset-sum/verify_qracm.py: time 0.209994407550 (sigma 0.209994407550, g0 0.209993822648) constraints_ok=True
+certified/verify_K3_s0_a0.py: time 0.209420541008 (sigma 0.209420541008, g0 0.209420541001) constraints_ok=True
+certified/verify_K3_s0_a1.py: time 0.209420541008 (sigma 0.209420541008, g0 0.209420541001) constraints_ok=True
+certified/verify_K3_s1_a1.py: time 0.209421846600 (sigma 0.209421846600, g0 0.209421846589) constraints_ok=True
+certified/verify_K4_s1_a1.py: time 0.209421221032 (sigma 0.209421221032, g0 0.209421221020) constraints_ok=True
+certified/verify_K4_s2_a1.py: time 0.209421234651 (sigma 0.209421234651, g0 0.209421234641) constraints_ok=True
+certified/verify_K5_s1_a1.py: time 0.209421634356 (sigma 0.209421634355, g0 0.209421634356) constraints_ok=True
+certified/verify_K6_s1_a1.py: time 0.209421390875 (sigma 0.209421390875, g0 0.209421390856) constraints_ok=True

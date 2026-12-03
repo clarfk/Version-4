@@ -1,0 +1,2 @@
+verify_qracm.py: T = 0.2099944076  (sigma 0.2099944076, search g0 0.2099938226)  min capacity/rate 2.92e-07  l0 5.6e-17
+verify_K3_s0_a0.py: T = 0.2094205410  (sigma 0.2094205410, search g0 0.2094205410)  min capacity/rate 2.00e-08  l0 -5.6e-17
