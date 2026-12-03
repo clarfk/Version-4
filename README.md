@@ -1,8 +1,14 @@
-# Random subset sum near the 0.2602 record
+# Random subset sum near 2^(0.2602n): memory curve, six-label point, pair-search bridge
 
-Three results around the best known time for random subset sum at density 1, 2^(0.2603n): Esser's depth-6 tree re-costed with the three-set filters of [HG26], as reported in Esser's paper (his own filters give 0.2620). To seven digits the re-cost is 0.2602282; below, "the record" means this number. Each result comes with files you can re-run. The full write-up is in [`paper.md`](paper.md) (PDF: [`paper.pdf`](paper.pdf)).
+Results around three numbers for random subset sum at density 1:
 
-## 1. The bridge: what it would take to beat the record
+- **Published record: 0.26194694** (reported as 0.2620), Esser's depth-6 tree with his own filters.
+- **Comparison point: 0.2602282365**, the same tree re-costed with the three-set filters of [HG26], reported in Esser's paper as 0.2603. Our memory curve and the bridge are measured against this point.
+- **Our verified result: 0.260209839070**, the same tree with six label sets per filter (section 4). Re-costed independently three times; nobody outside this project has checked it, so it is not a record.
+
+ Each result comes with files you can re-run. The full write-up is in [`paper.md`](paper.md) (PDF: [`paper.pdf`](paper.pdf)).
+
+## 1. The bridge: what it would take to beat the comparison point
 
 In that tree, the bottleneck is the checking work at one join. That join can be recast as many small **pair searches** between random buckets of size N = 2^(0.0131n), where valid pairs are very rare.
 
@@ -10,20 +16,20 @@ If those pairs can be found in time N^e, the subset-sum time becomes about **0.2
 
 | Pair-search exponent e | Subset-sum time exponent |
 |---|---|
-| 1.491 | 0.2602 (ties the record) |
+| 1.491 | 0.2602 (ties the comparison point) |
 | 1.45 | 0.2597 |
 | 1.30 | 0.2577 |
 | 1.0 (floor) | 0.2538 |
 
-So **any pair search for these buckets with e < 1.491 gives a new record.** General fast matrix multiplication cannot do it: ω = 9/4 is now known exactly (OpenAI, 2026), and at ω = 9/4 the hybrid gives 0.260345, just above the record. A win needs a method that uses the special structure of these sparse random buckets. This is an open problem.
+So **any pair search for these buckets with e < 1.491 beats the three-set comparison point.** General fast matrix multiplication cannot do it: ω = 9/4 (OpenAI preprint, Nov 24, 2026), and at ω = 9/4 the hybrid gives 0.260345, just above the comparison point. With partial filtering added, the break-even rises to about e ≈ 1.56, but inside these buckets the valid pair barely stands out and known methods reach only about 1.9 (see `NEGATIVE_RESULTS.md`). A win needs a method that uses the special structure of these sparse random buckets. This is an open problem.
 
 ## 2. Memory points: nearly the same speed with far less memory
 
-The record tree uses memory 2^(0.2593n). Re-optimising it under a memory cap:
+The base tree (the comparison point) uses memory 2^(0.2593n). Re-optimising it under a memory cap:
 
 | Memory cap μ | Time exponent | Extra time | Memory at n = 128 |
 |---|---|---|---|
-| 0.2593 (record) | 0.2602282 | — | ≈ 157 GB |
+| 0.2593 (base tree) | 0.2602282 | — | ≈ 157 GB |
 | 0.2399 | 0.2602285 | 3·10⁻⁷ | ≈ 28 GB |
 | 0.2375 | 0.2602305 | 2.3·10⁻⁶ | ≈ 23 GB |
 | 0.2350 | 0.2602538 | 2.6·10⁻⁵ | ≈ 18 GB |
@@ -49,6 +55,10 @@ M7 is the 2×2 matrix-multiplication tensor with one product removed. If its asy
 | M7⊗M7⊗M7 | ≥ 104 | ≤ 77 |
 
 The code reproduces the known bounds 6, 15 and 28 for 2×2, 3×3 and 4×4 matrix multiplication as controls.
+
+## 4. A six-label point: 0.260209839070
+
+The base tree with **six label sets** per filter instead of three: time exponent **0.260209839070**, 1.84·10⁻⁵ below the comparison point. Howgrave-Graham states his filter results for any finite label set, so six labels rest on the same assumptions as three. Found by Grok's K-label re-optimization of the nested-grouping idea; details and a check script in [`new_point/`](new_point/README.md).
 
 ## How to check
 
@@ -76,13 +86,15 @@ python3 koszul.py M7cube 7:3 1       # 104
 
 - `witnesses/`: each memory point's tree in jointtrees format
 - `points/`: the full parameter vector of each point, including the three-set filter parameters
-- `base/`: the record tree the points start from
+- `base/`: the base tree (comparison point) the points start from
+- `new_point/`: the six-label tree (0.260209839070), its README and an independent re-cost script
+- `NEGATIVE_RESULTS.md`: everything we tried that did not lower the time, with numbers and who checked what
 - `scripts/`: the independent time check
 - `crosscheck/`: the C program and its inputs
 - `tensor/`: the Koszul-flattening code (`koszul.py`) and the numerical border-rank finder (`eps_finder.py`)
 
 ## Notes
 
-- All results live in Esser's representation-tree model and are heuristic in the same sense as the record.
+- All results live in Esser's representation-tree model and are heuristic in the same sense as the published record.
 - A run at μ = 0.2225 stopped at a worse local optimum and is not listed.
 - **AI assistance:** the computations, code and much of the text were produced with the help of AI assistants (Claude, by Anthropic, and Grok, by xAI), directed and checked by the author.
