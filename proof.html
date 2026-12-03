@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M7 border-rank proof</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, exact, a lab notebook that computes in front of you
+   IDEA: a scientific plate: one large figure with leader-line callouts
+   PICTURE: per-copy cost of M7 powers falling toward, but staying above, the win line
+   COLOUR and TYPE: white, ink, carmine for the win line, prussian for proven points; Literata
+   LAYOUT: figure left, narrow notes right; run table below */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e8eaf0);--mute:light-dark(#5a6070,#9aa1b0);--rule:light-dark(#e3e5ea,#262b35);--red:light-dark(#c1121f,#ff6b74);--blue:light-dark(#0b4f8a,#7fb6ee)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Literata,Georgia,serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;font-weight:600;margin:0 0 10px;text-wrap:balance}
+.lede{color:var(--mute);max-width:66ch;margin:0}
+.plate{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start;margin-top:28px}
+.fig{position:relative;min-height:380px;border-top:2px solid var(--ink)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.notes{border-top:2px solid var(--ink);padding-top:12px;font-size:15.5px}
+.notes p{margin:0 0 12px}.notes b{font-weight:600}
+.verdict{font-size:21px;line-height:1.3;font-weight:600;margin:4px 0 14px}
+button{font:600 16px Literata,Georgia,serif;min-height:44px;padding:0 18px;border-radius:6px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}button:disabled{opacity:.5;cursor:wait}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 14px}
+h2{font-size:24px;font-weight:600;margin:0 0 12px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--rule);text-align:left;white-space:nowrap}
+th{font-weight:600;border-bottom:1.5px solid var(--ink)}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.ok{color:var(--blue);font-weight:600}.bad{color:var(--red);font-weight:600}.pend{color:var(--mute)}
+small{color:var(--mute);font-size:13.5px}code{font-size:14px;overflow-wrap:anywhere}
+@media(max-width:760px){.plate{grid-template-columns:minmax(0,1fr)}.fig{min-height:320px}}
+@media(prefers-reduced-motion:no-preference){.pt{transition:opacity .4s}}
+</style></head><body>
+<div class="band">
+<h1>M7 cannot beat matrix multiplication at any power up to three</h1>
+<p class="lede">This page proves it in your browser. For each tensor it builds a Koszul flattening, a large integer matrix, and computes its rank exactly modulo the prime 67,108,859. Rank over the integers is at least rank mod a prime, so every bound below is a proof, not an estimate.</p>
+<div class="plate">
+<div class="fig" id="fig"><svg id="svg" role="img" aria-label="Proven per-copy cost of M7 powers against the win line"></svg></div>
+<div class="notes">
+<p class="verdict" id="verdict">Running…</p>
+<div class="row"><button id="again">Run again, new projection</button></div>
+<p><b>The win line.</b> M7 would power the subset-sum bridge if its cost per copy fell below 4.266. A power k wins if its border rank is at most 4.266<sup>k</sup>: 4, 18 and 77 for k = 1, 2, 3.</p>
+<p><b>The floor.</b> Flattening methods like this one can never certify more than 4 per copy, so the question beyond the third power stays open.</p>
+<p><b>Controls.</b> The same code reproduces the textbook bounds for matrix multiplication: 6, 15 and 28.</p>
+</div></div></div>
+<div class="band" style="padding-top:0">
+<h2>Every run</h2>
+<div class="scroll"><table><thead><tr><th>Tensor</th><th>Size</th><th>Matrix</th><th class="n">Exact rank</th><th class="n">÷ C(n−1,p)</th><th class="n">Proven border rank ≥</th><th>Expected</th><th class="n">Time</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p><small>Each run projects one factor with a random integer matrix; a new projection can only confirm or raise a bound, never invalidate one. Code and the Python original: <code>tensor/koszul.py</code> in the repository.</small></p>
+</div>
+<script>
+{
+// Koszul-flattening border-rank lower bounds, exact over F_q (q = 2^26 - 5, so products stay exact in doubles).
+const Q = 67108859;
+function MM(n, m, p) {
+  const T = { a: n*m, b: m*p, c: p*n, d: new Float64Array(n*m*m*p*p*n) };
+  for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) for (let k = 0; k < p; k++)
+    T.d[((i*m+j)*T.b + (j*p+k))*T.c + (k*n+i)] = 1;
+  return T;
+}
+function M7() {
+  const T = { a: 4, b: 4, c: 4, d: new Float64Array(64) };
+  for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) for (let k = 0; k < 2; k++)
+    if (!(i && j && k)) T.d[((2*i+k)*4 + (2*k+j))*4 + (2*i+j)] = 1;
+  return T;
+}
+function kron(A, B) {
+  const a = A.a*B.a, b = A.b*B.b, c = A.c*B.c, d = new Float64Array(a*b*c);
+  for (let x = 0; x < A.a; x++) for (let y = 0; y < A.b; y++) for (let z = 0; z < A.c; z++) {
+    const v = A.d[(x*A.b+y)*A.c+z]; if (!v) continue;
+    for (let u = 0; u < B.a; u++) for (let w = 0; w < B.b; w++) for (let t = 0; t < B.c; t++) {
+      const s = B.d[(u*B.b+w)*B.c+t]; if (s) d[((x*B.a+u)*b + (y*B.b+w))*c + (z*B.c+t)] = v*s;
+    }
+  }
+  return { a, b, c, d };
+}
+function combos(n, k) {
+  const out = [], cur = [];
+  (function go(s) { if (cur.length === k) { out.push(cur.slice()); return; }
+    for (let i = s; i < n; i++) { cur.push(i); go(i+1); cur.pop(); } })(0);
+  return out;
+}
+function binom(n, k) { let r = 1; for (let i = 0; i < k; i++) r = r*(n-i)/(i+1); return Math.round(r); }
+function rng(seed) { let s = seed >>> 0; return () => { s = (s*1664525 + 1013904223) >>> 0; return s; }; }
+function modmul(x, y) { // exact (x*y) mod Q for 0 <= x,y < Q < 2^26
+  return (x*y) % Q;
+}
+function modinv(a) { let r = 1, b = a, e = Q-2; while (e) { if (e & 1) r = modmul(r, b); b = modmul(b, b); e >>>= 1; } return r; }
+function rankModQ(M, rows, cols, progress) {
+  let r = 0;
+  for (let c = 0; c < cols && r < rows; c++) {
+    let piv = -1;
+    for (let i = r; i < rows; i++) if (M[i*cols+c]) { piv = i; break; }
+    if (piv < 0) continue;
+    if (piv !== r) for (let j = c; j < cols; j++) { const t = M[r*cols+j]; M[r*cols+j] = M[piv*cols+j]; M[piv*cols+j] = t; }
+    const inv = modinv(M[r*cols+c]);
+    for (let j = c; j < cols; j++) M[r*cols+j] = modmul(M[r*cols+j], inv);
+    for (let i = r+1; i < rows; i++) {
+      const f = M[i*cols+c]; if (!f) continue;
+      const g = Q - f, ri = i*cols, rr = r*cols;
+      for (let j = c; j < cols; j++) { const v = M[rr+j]; if (v) M[ri+j] = (M[ri+j] + modmul(g, v)) % Q; }
+    }
+    r++;
+    if (progress && (r & 31) === 0) progress(r);
+  }
+  return r;
+}
+function koszul(T, n, p, seed, progress) {
+  const R = rng(seed), P = [];
+  for (let i = 0; i < n*T.a; i++) P.push((R() % 101) - 50);
+  const { b, c } = T, Tp = new Float64Array(n*b*c);
+  for (let i = 0; i < n; i++) for (let x = 0; x < T.a; x++) {
+    const w = P[i*T.a+x]; if (!w) continue;
+    for (let y = 0; y < b; y++) for (let z = 0; z < c; z++) { const v = T.d[(x*b+y)*c+z]; if (v) Tp[(i*b+y)*c+z] += w*v; }
+  }
+  const Sp = combos(n, p), Sq = combos(n, p+1), idx = new Map(Sq.map((S, t) => [S.join(','), t]));
+  const rows = Sq.length*c, cols = Sp.length*b, M = new Float64Array(rows*cols);
+  Sp.forEach((S, s) => {
+    for (let i = 0; i < n; i++) {
+      if (S.includes(i)) continue;
+      const U = [...S, i].sort((x, y) => x-y), sign = S.filter(x => x < i).length % 2 ? -1 : 1, Rr = idx.get(U.join(','));
+      for (let j = 0; j < b; j++) for (let k = 0; k < c; k++) {
+        const v = Tp[(i*b+j)*c+k]; if (v) M[(Rr*c+k)*cols + s*b+j] += sign*v;
+      }
+    }
+  });
+  for (let t = 0; t < M.length; t++) M[t] = ((M[t] % Q) + Q) % Q;
+  const rank = rankModQ(M, rows, cols, progress), d = binom(n-1, p);
+  return { rank, d, bound: Math.ceil(rank/d), rows, cols };
+}
+const TENSORS = {
+  MM222: () => MM(2,2,2), MM333: () => MM(3,3,3), M7: M7,
+  MM444: () => kron(MM(2,2,2), MM(2,2,2)), M7sq: () => kron(M7(), M7()), M7cube: () => kron(kron(M7(), M7()), M7()),
+};
+
+
+const RUNS=[
+ {k:'MM222',name:'2×2 matrix mult.',size:'4³',n:3,p:1,exp:6,ctl:true},
+ {k:'MM333',name:'3×3 matrix mult.',size:'9³',n:5,p:2,exp:15,ctl:true},
+ {k:'MM444',name:'4×4 matrix mult.',size:'16³',n:7,p:3,exp:28,ctl:true},
+ {k:'M7',name:'M7',size:'4³',n:3,p:1,exp:6,pow:1,need:4},
+ {k:'M7sq',name:'M7⊗M7',size:'16³',n:7,p:3,exp:25,pow:2,need:18},
+ {k:'M7cube',name:'M7⊗M7⊗M7',size:'64³',n:7,p:3,exp:104,pow:3,need:77}];
+const svg=document.getElementById('svg'),tb=document.getElementById('tb'),btn=document.getElementById('again'),verdict=document.getElementById('verdict');
+let res={};
+function draw(){
+ const W=svg.clientWidth,H=svg.clientHeight; if(!W)return;
+ const L=W<520?44:58,R=W<520?84:128,T=24,B=48,y0=3.8,y1=6.5;
+ const X=k=>L+(k-0.6)/(3.4-0.6)*(W-L-R), Y=v=>T+(y1-v)/(y1-y0)*(H-T-B);
+ let s='';
+ for(const v of [4,4.5,5,5.5,6]) s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${L-8}" y="${Y(v)+5}" text-anchor="end" font-size="13" fill="var(--mute)">${v}</text>`;
+ s+=`<line x1="${L}" x2="${W-R}" y1="${Y(4)}" y2="${Y(4)}" stroke="var(--mute)" stroke-dasharray="2 4" stroke-width="1.5"/>`;
+ s+=`<text x="${W-R+8}" y="${Y(4)+5}" font-size="13" fill="var(--mute)">floor 4</text>`;
+ s+=`<line x1="${L}" x2="${W-R}" y1="${Y(4.266)}" y2="${Y(4.266)}" stroke="var(--red)" stroke-width="2"/>`;
+ s+=`<text x="${W-R+8}" y="${Y(4.266)-4}" font-size="13" fill="var(--red)" font-weight="600">win line</text><text x="${W-R+8}" y="${Y(4.266)+12}" font-size="13" fill="var(--red)">4.266</text>`;
+ const pts=RUNS.filter(r=>r.pow).map(r=>({r,v:res[r.k]?Math.pow(res[r.k].bound,1/r.pow):null}));
+ const have=pts.filter(p=>p.v);
+ if(have.length>1) s+=`<polyline fill="none" stroke="var(--blue)" stroke-width="2" points="${have.map(p=>X(p.r.pow)+','+Y(p.v)).join(' ')}"/>`;
+ for(const p of pts){
+  const x=X(p.r.pow);
+  s+=`<text x="${x}" y="${H-B+24}" text-anchor="middle" font-size="13" fill="var(--mute)">${p.r.pow===1?'1 copy':p.r.pow+' copies'}</text>`;
+  if(!p.v){s+=`<circle cx="${x}" cy="${Y(5)}" r="5" fill="none" stroke="var(--mute)" stroke-dasharray="2 2"/>`;continue}
+  const y=Y(p.v);
+  s+=`<line x1="${x}" x2="${x}" y1="${y}" y2="${Y(4.266)}" stroke="var(--blue)" stroke-opacity=".35" stroke-width="6"/>`;
+  s+=`<circle class="pt" cx="${x}" cy="${y}" r="7" fill="var(--blue)"/>`;
+  s+=`<text x="${x+12}" y="${y-26}" font-size="15" font-weight="600" fill="var(--ink)">≥ ${p.v.toFixed(2)}</text>`;
+  if(W>=520) s+=`<text x="${x+12}" y="${y-10}" font-size="12.5" fill="var(--mute)">${res[p.r.k].bound} terms, need ≤ ${p.r.need}</text>`;
+ }
+ s+=`<text x="${L}" y="${T-8}" font-size="13" fill="var(--mute)">proven cost per copy</text>`;
+ svg.innerHTML=s;
+}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+function rowHTML(r){
+ const x=res[r.k];
+ const st=!x?'<span class="pend">running…</span>':r.ctl?(x.bound>=r.exp?'<span class="ok">matches textbook</span>':'<span class="bad">low projection, rerun</span>'):(x.bound>r.need?`<span class="ok">no win (need ≤ ${r.need})</span>`:'<span class="bad">WIN?</span>');
+ return `<tr><td>${r.name}</td><td>${r.size}</td><td class="n">${x?x.rows+'×'+x.cols:''}</td><td class="n">${x?x.rank:''}</td><td class="n">${x?x.d:''}</td><td class="n"><b>${x?x.bound:''}</b></td><td>${st}</td><td class="n">${x?x.ms+' ms':''}</td></tr>`;
+}
+function table(){tb.innerHTML=RUNS.map(rowHTML).join('')}
+async function runAll(seed){
+ btn.disabled=true;res={};table();draw();verdict.textContent='Running the proof…';
+ for(const r of RUNS){
+  await new Promise(f=>setTimeout(f,30));
+  const t=performance.now(),o=koszul(TENSORS[r.k](),r.n,r.p,seed);
+  o.ms=Math.round(performance.now()-t);res[r.k]=o;table();draw();
+ }
+ const wins=RUNS.filter(r=>r.pow&&res[r.k].bound<=r.need);
+ verdict.textContent=wins.length?'A power reached the win line. Check this.':'Proven: no power of M7 up to three reaches the win line.';
+ btn.disabled=false;
+}
+btn.addEventListener('click',()=>runAll((Math.random()*4e9)>>>0));
+runAll(12345);
+}
+</script></body></html>
