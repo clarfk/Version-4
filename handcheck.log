@@ -1,0 +1,6 @@
+by hand: h(s)=0.047315  b*h(s/b)=0.029265  (1-c)h(s/(1-c))=0.045511
+Is=0.018050 Iq=0.001804 dec=Is-Iq=0.016246 cand/2=(kappa-Iq)/2=0.016246 -> Q=0.016246, e = 1/2 + Q/kappa = 0.9737
+n=10000: exact -log2 P(S in y)/n = 0.017869, -log2 P(x cap S empty)/n = 0.001787
+n=100000: exact -log2 P(S in y)/n = 0.018050, -log2 P(x cap S empty)/n = 0.001804
+n=1000000: exact -log2 P(S in y)/n = 0.018050, -log2 P(x cap S empty)/n = 0.001804
+MC n=400 |S|=3: p_q=4.8665e-01 (exact 4.8738e-01)  p_s=7.875e-04 (exact 7.968e-04)  p_both=7.875e-04 (=p_s since S in y => x cap S empty)  p_rand=4.750e-04 vs p_q*p_s=3.884e-04 (one fixed random y, noisy)  check p_both<=min: True

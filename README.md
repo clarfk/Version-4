@@ -1,103 +1,125 @@
-# Random subset sum near 2^(0.2602n): memory curve, six-label point, pair-search bridge
+# Quantum bridge: a faster pair search inside BBSS's quantum algorithm
 
-Results around three numbers for random subset sum at density 1:
+**Our verified quantum result (conditional on BBSS heuristics and QRACM). It is not a record.**
 
-- **Published record: 0.26194694** (reported as 0.2620), Esser's depth-6 tree with his own filters.
-- **Comparison point: 0.2602282365**, the same tree re-costed with the three-set filters of [HG26], reported in Esser's paper as 0.2603. Our memory curve and the bridge are measured against this point.
-- **Our verified result: 0.260209839070**, the same tree with six label sets per filter (section 4). Re-costed independently three times; nobody outside this project has checked it, so it is not a record.
+> **Any quantum pair search with exponent e < 0.9694 for disjoint 0/1 vectors at BBSS's weights improves BBSS's
+> 0.2355. Our 0/1 filters reach e = 0.9345, giving 0.2352.**
 
-Each result comes with files you can re-run. The full write-up is in [`paper.md`](paper.md) (PDF: [`paper.pdf`](paper.pdf)).
+Two clarifications:
 
-## 1. The bridge: what it would take to beat the comparison point
+1. **It is a threshold, not a gain formula.** The rule says exactly *when* a faster pair search helps. The slope
+   0.5137·(1 − e) − 0.0157 holds only as the buckets start to open; how much is gained depends on how far the optimizer
+   can open them before other costs push back. The totals below come from the full model, not from the line.
+2. **It belongs to BBSS's structure.** 0.0157 and 0.5137 are prices at BBSS's optimum, under BBSS's assumptions and
+   QRACM. In another algorithm (for example Adams–Iglesias's tree) the same reasoning applies but the threshold must be
+   recomputed there. Preprocessing barely moves it, because the stored-list build has slack at the optimum.
 
-In that tree, the bottleneck is the checking work at one join. That join can be recast as many small **pair searches** between random buckets of size N = 2^(0.0131n), where valid pairs are very rare.
+Dec 3, 2026. Model and first numbers by Grok; independent re-cost, second 0/1 search and the math check by Claude. Every
+number below was computed by both sides with separately written code, unless marked otherwise.
 
-If those pairs can be found in time N^e, the subset-sum time becomes about **0.2407 + 0.0131·e**:
+## Result
 
-| Pair-search exponent e | Subset-sum time exponent |
+| | time exponent |
 |---|---|
-| 1.491 | 0.2602 (ties the comparison point) |
-| 1.45 | 0.2597 |
-| 1.30 | 0.2577 |
-| 1.0 (floor) | 0.2538 |
+| BBSS 2020, Sect. 4.3 (QRACM + quantum filtering), exact | 0.2355004786 (printed 0.2356) |
+| with the bridge, preprocessing k^1.22 | **≈ 0.23522** |
+| with the bridge, preprocessing k^3 | ≈ 0.23506–0.23507 |
 
-So **any pair search for these buckets with e < 1.491 beats the three-set comparison point.** General fast matrix multiplication cannot do it: ω = 9/4 (OpenAI preprint, Nov 24, 2026), and at ω = 9/4 the hybrid gives 0.260345, just above the comparison point. With partial filtering added, the break-even rises to about e ≈ 1.56, but inside these buckets the valid pair barely stands out and known methods reach only about 1.9 (see `NEGATIVE_RESULTS.md`). A win needs a method that uses the special structure of these sparse random buckets. This is an open problem.
+The gain is 2.8–4.4 × 10⁻⁴. For comparison, Adams–Iglesias (preprint, Nov 2026, unrefereed, new assumptions of
+their own) claim 0.2099947 with QRACM. Our result improves the refereed BBSS construction only.
 
-## 2. Memory points: nearly the same speed with far less memory
+## What was changed
 
-The base tree (the comparison point) uses memory 2^(0.2593n). Re-optimising it under a memory cap:
+One step of BBSS's nested quantum search: the spine filter pf1(b, c), where a searched element of weight c is matched
+against a stored list of weight b and the pair is valid only if the two vectors share no positions. BBSS's optimum
+returns about one candidate per lookup. The bridge opens each lookup to a bucket of k = 2^(κn) candidates and finds the
+valid partner with a quantum near-neighbor search. A pair search costs k^e in a k × k bucket (plain Grover: e = 1).
+Search term: ½(ℓ01 + max(c02 − ℓ13, 0) + max(−κ, 0) + P) − (1 − e)·min(κ, P), with P = −pf1(b, c); the near-neighbor
+structure adds a build term ℓ12 + (π − 1)κ for preprocessing k^π. Everything else is BBSS unchanged.
 
-| Memory cap μ | Time exponent | Extra time | Memory at n = 128 |
-|---|---|---|---|
-| 0.2593 (base tree) | 0.2602282 | — | ≈ 157 GB |
-| 0.2399 | 0.2602285 | 3·10⁻⁷ | ≈ 28 GB |
-| 0.2375 | 0.2602305 | 2.3·10⁻⁶ | ≈ 23 GB |
-| 0.2350 | 0.2602538 | 2.6·10⁻⁵ | ≈ 18 GB |
-| 0.2325 | 0.2603129 | 8.5·10⁻⁵ | ≈ 15 GB |
-| 0.2300 | 0.2605350 | 3.1·10⁻⁴ | ≈ 12 GB |
-| 0.2275 | 0.2608886 | 6.6·10⁻⁴ | ≈ 9.3 GB |
-| 0.2250 | 0.2613045 | 1.1·10⁻³ | ≈ 7.5 GB |
-| 0.2200 | 0.2623988 | 2.2·10⁻³ | ≈ 4.8 GB |
-| 0.2175 | 0.2632874 | 3.1·10⁻³ | ≈ 3.8 GB |
+## Checks
 
-(Memory at n = 128 assumes 16 bytes per list entry.)
+**1. Controls (both models).** With κ = 0 the model returns 0.2355004786 for every e (Claude: diff −4.6 × 10⁻¹¹).
+With e = 1 and κ free, the optimizer chooses κ = 0: plain Grover in the bucket gives nothing.
 
-**Comparison.** Esser's published depth-7 tree (memory 0.212, time 0.26198) beats our two lowest points (0.2200, 0.2175). The points from 0.2250 to 0.2399 are new: we have not found these memory values reported elsewhere, though we have not surveyed other papers' memory figures systematically.
+**2. Threshold, by search (both models).** Gain only for e < 0.970.
 
-## 3. A closed door: the M7 tensor
-
-M7 is the 2×2 matrix-multiplication tensor with one product removed. If its asymptotic rank were below 4.266, it would beat the 3/4 scaling of matrix multiplication. Using Koszul flattenings with exact modular arithmetic, we prove these border-rank lower bounds:
-
-| Tensor | Proven border rank | A win needs |
+| e | Claude | Grok |
 |---|---|---|
-| M7 | = 6 | ≤ 4 |
-| M7⊗M7 | ≥ 25 | ≤ 18 |
-| M7⊗M7⊗M7 | ≥ 104 | ≤ 77 |
+| 0.975 | 0.2355005 (no gain, κ = 0) | 0.2355004786 (no gain, κ = 0) |
+| 0.970 | 0.2354950 | not run (0.990 and 0.975 no gain, 0.950 gain) |
+| 0.950 | 0.2353008 | 0.2353008 |
+| 0.900 | 0.2348315 | 0.2348315 |
+| 0.875 | 0.2346052 | 0.2346052 |
 
-The code reproduces the known bounds 6, 15 and 28 for 2×2, 3×3 and 4×4 matrix multiplication as controls.
+**3. Threshold, by math (Claude; envelope theorem).** Slope of the total cost as the buckets open, at κ = 0+:
 
-## 4. A six-label point: 0.260209839070
+| e | 1.00 | 0.98 | 0.95 | 0.90 |
+|---|---|---|---|---|
+| dT/dκ | +0.01570 | +0.00542 | −0.00999 | −0.03568 |
 
-The base tree with **six label sets** per filter instead of three: time exponent **0.260209839070**, 1.84·10⁻⁵ below the comparison point. Howgrave-Graham states his filter results for any finite label set, so six labels rest on the same assumptions as three. Found by Grok's K-label re-optimization of the nested-grouping idea; details and a check script in [`new_point/`](new_point/README.md).
+The four slopes lie on one line, dT/dκ = 0.5137·e − 0.4980 (max deviation 6 × 10⁻⁸), which crosses zero at
+**e\* = 0.9694**. The same three costs are tied at every e, at κ = 0 and at κ = 10⁻⁴ (the 2ℓ43 − c12 merge, the L11
+build with quantum filtering, and the search), so the line has no kink. Its steepness equals the search term's price
+just past κ = 0 (0.5137, by two separate routes; the price measured exactly at the corner κ = 0 is one-sided, 0.352).
+In words: opening the buckets costs +0.0157 per unit of κ, the faster pair search saves 0.5137·(1 − e), so it pays
+exactly when e < 1 − 0.0157/0.5137.
 
-## How to check
+**4. What e is for real 0/1 vectors (both sides, separate filter families).** A valid pair has correlation −0.1677
+(computed and confirmed by simulation, n = 200,000). The query has weight c = 0.211, the stored side b = 0.095.
+Quantum filter search: Grover over candidates, filters decoded in full, QRACM; e = ½ + query/log k.
 
-Requires Esser's [jointtrees](https://github.com/Memphisd/jointtrees) library for parts 1, 2 and 4, and NumPy, SciPy and JAX for parts 3 and 4.
+| preprocessing | k^1 | k^1.1 | k^1.22 | k^1.45 | k^1.94 | k^3 |
+|---|---|---|---|---|---|---|
+| Claude (threshold filters) | 0.9735 | 0.9485 | 0.9347 | 0.9145 | 0.8812 | 0.8400 |
+| Grok (type filters) | 0.9737 | 0.9491 | 0.9345 | 0.9145 | 0.8834 | 0.8347 |
+| sphere model (for reference; measured at k^1.0, 1.09, 1.23, 1.48, 1.99, 2.96) | 0.9956 | 0.9594 | 0.9385 | 0.9173 | 0.8850 | 0.8448 |
 
-```sh
-# Memory points: tree feasibility, list sizes and the memory cap (Esser's own verifier)
-python3 -m jointtrees verify witnesses/witness_mu0.2375.json
+Plain containment filter, by hand: e = ½ + A/(2A + B), A = ln((1 − c)/b), B = −ln(1 − c), which gives 0.9735. The 0/1
+filters do at least as well as the sphere model, so the result does not depend on the sphere assumption.
 
-# Time with the three-set filters, recomputed independently of the optimiser
-python3 scripts/verify_point.py 0.2375 points/point_mu0.2375.npy
+**5. Totals at the realistic 0/1 values of e.**
 
-# Independent C reimplementation of the time formula (no Python)
-gcc -O2 -o time crosscheck/time.c -lm
-./time crosscheck/inputs_mu0.2375.txt        # prints 0.2602304516
+| preprocessing | e (BBSS weights) | Claude | Grok | e at Grok's solution | κ (Claude / Grok) |
+|---|---|---|---|---|---|
+| k^1.22 | 0.9345 | 0.2352161 | 0.2352185 | 0.9336 | 0.0155 / 0.015 |
+| k^1.45 | 0.9145 | 0.2351301 | 0.2351277 | 0.9128 | 0.0130 / 0.013 |
+| k^1.94 | 0.8834 | 0.2350711 | 0.2350834 | 0.8796 | 0.0097 / 0.009 |
+| k^3 | 0.8347 | 0.2350672 | 0.2350580 | 0.8261 | 0.0062 / 0.006 |
 
-# Six-label point: Esser's evaluator plus an independent NumPy filter cost
-python3 new_point/recost_k6.py new_point/point_K6_0.260209839070.npy   # TIME (independent) 0.2602098391
+Differences are about 10⁻⁵ and go both ways: Claude holds e fixed while the optimizer moves the weights slightly
+(e.g. b 0.095 → 0.099); Grok recomputes e at each solution's own weights.
 
-# M7 bounds and controls
-cd tensor
-python3 koszul.py MM333 3:1,5:2      # control: 15
-python3 koszul.py M7sq 7:3           # 25
-python3 koszul.py M7cube 7:3 1       # 104
-```
+## Assumptions (unchanged from BBSS unless noted)
+
+- BBSS's list heuristic and the uniformity of the filtered superposition (their Lemma 4).
+- QRACM for every stored list, including the near-neighbor structure (up to 2^(0.2351n) words).
+- **New here:** filter decoding inside the quantum search, QRACM lookups into the filter buckets and near-neighbor
+  failure probability are treated as polynomial overhead.
+- Asymptotic exponents only. Small sizes run worse. Exact multinomial check of the k^1.22 filter (Grok's exact check,
+  not recomputed): e = 0.9498 at n = 10⁴ (using k^1.2316), 0.9363 at 10⁵, 0.9348 at 10⁶, 0.9345 at 10⁷, which matches
+  the formula.
+
+## Why it is not a record
+
+The Adams–Iglesias preprint claims 0.2099947 under QRACM. Their tree already uses typed filters with separately
+priced query and data sides at every join of the quantum search (their eq. (14)), which is this same kind of speedup,
+so our bridge cannot simply be stacked on top of it. Whether richer filters help inside their tree is being tested
+separately.
 
 ## Files
 
-- `witnesses/`: each memory point's tree in jointtrees format
-- `points/`: the full parameter vector of each point, including the three-set filter parameters
-- `base/`: the base tree (comparison point) the points start from
-- `new_point/`: the six-label tree (0.260209839070), its README and an independent re-cost script
-- `NEGATIVE_RESULTS.md`: everything we tried that did not lower the time, with numbers and who checked what
-- `scripts/`: the independent time check
-- `crosscheck/`: the C program and its inputs
-- `tensor/`: the Koszul-flattening code (`koszul.py`) and the numerical border-rank finder (`eps_finder.py`)
+- `bridge_recost.py` (Claude): independent BBSS model with the bridge, self-contained (NumPy, SciPy);
+  `python3 bridge_recost.py E PI` prints the optimized total for pair-search exponent E and preprocessing k^PI.
+- `grok_run/` (Grok, runnable as is): `qbridge.py` (the bridge model), `qhgj_model.py` (Grok's BBSS model),
+  `quantum2_0.2355004786.npy` (the saved BBSS optimum), `zfilt.py`, `zopt.py` (0/1 type filters) and `bridge_plug.py`
+  (plugging them into the bridge). All six sit in one folder; run `python bridge_plug.py 1.22`. Checked here: the saved
+  point evaluates to 0.2355004786 (constraints hold to 3e-14), and `qbridge.best(0.9336, 1.22, kappa=0.015)` gives
+  0.2352183 (Grok's log 0.2352185; the difference is the random starts).
+- `grok_bridge/` (Grok): `lsf_exponent.py` (sphere-model exponents), `run_*.py`, their logs and JSON, and the writeup
+  `QUANTUM_BRIDGE.md`.
+- `grok_zero_one/` (Grok): `exactcheck.py`, `handcheck.py`, the logs, and the writeup `ZERO_ONE.md`.
 
-## Notes
-
-- All results live in Esser's representation-tree model and are heuristic in the same sense as the published record.
-- A run at μ = 0.2225 stopped at a worse local optimum and is not listed.
-- **AI assistance:** the computations, code and much of the text were produced with the help of AI assistants (Claude, by Anthropic, and Grok, by xAI), directed and checked by the author.
+The scripts in `grok_bridge/` and `grok_zero_one/` import the modules in `grok_run/`. Run them from their own folder
+with `PYTHONPATH=../grok_run:. python <script>.py` (checked here: both folders import cleanly, and the saved point
+evaluates to 0.2355004786).

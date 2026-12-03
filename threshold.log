@@ -1,0 +1,8 @@
+pi=1.00: gain iff e < 0.9703   (at e=0.9703: T=0.2355004498, kappa=0.0150)
+pi=1.10: gain iff e < 0.9703   (at e=0.9703: T=0.2355004498, kappa=0.0150)
+pi=1.25: gain iff e < 0.9703   (at e=0.9703: T=0.2355004498, kappa=0.0150)
+pi=1.50: gain iff e < 0.9700   (at e=0.9700: T=0.2354993223, kappa=0.0128)
+pi=2.00: gain iff e < 0.9699   (at e=0.9699: T=0.2355000861, kappa=0.0096)
+slope dT/dkappa at kappa=0+, e=1.0: +0.0157
+slope dT/dkappa at kappa=0+, e=0.97: +0.0003
+slope dT/dkappa at kappa=0+, e=0.9: -0.0357

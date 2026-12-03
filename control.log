@@ -1,0 +1,15 @@
+b=0.09466 c=0.21137  P = -log2 Pr[disjoint] = 0.034296  (qhgj pf1 check)  alpha = -0.1674
+containment r=1.00 kappa=0.03430 q_cand: s=0.005250 e=0.9737 pi=1  [type-framework recompute e=0.9737 Ib-Is=5.55e-17]
+containment r=1.00 kappa=0.03430 q_all: s=0.009878 e=0.9504 pi=1  [type-framework recompute e=0.9504 Ib-Is=1.67e-16]
+containment r=0.44 kappa=0.01509 q_cand: s=0.002325 e=0.9736 pi=1  [type-framework recompute e=0.9736 Ib-Is=-5.55e-17]
+containment r=0.44 kappa=0.01509 q_all: s=0.004397 e=0.9500 pi=1  [type-framework recompute e=0.9500 Ib-Is=0.00e+00]
+containment r=0.37 kappa=0.01269 q_cand: s=0.001956 e=0.9736 pi=1  [type-framework recompute e=0.9736 Ib-Is=1.11e-16]
+containment r=0.37 kappa=0.01269 q_all: s=0.003703 e=0.9499 pi=1  [type-framework recompute e=0.9499 Ib-Is=2.22e-16]
+containment r=0.28 kappa=0.00960 q_cand: s=0.001482 e=0.9735 pi=1  [type-framework recompute e=0.9735 Ib-Is=1.67e-16]
+containment r=0.28 kappa=0.00960 q_all: s=0.002807 e=0.9498 pi=1  [type-framework recompute e=0.9498 Ib-Is=-5.55e-17]
+
+-- swapped sides (query weight b=0.0947, stored weight c=0.2114), i.e. S subset y(weight c), x(weight b) avoids S --
+swapped containment r=1.00 q_cand: s=0.007825 e=0.9836
+swapped containment r=1.00 q_all: s=0.015017 e=0.9683
+swapped containment r=0.44 q_cand: s=0.003462 e=0.9835
+swapped containment r=0.44 q_all: s=0.006676 e=0.9682

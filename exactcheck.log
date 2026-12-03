@@ -1,0 +1,10 @@
+rho (rows x-only, y-only, neither; cols labels):
+ [[0.00519  0.20618 ]
+ [0.024064 0.070596]
+ [0.057495 0.636475]]
+filter u (subset): density on x-positions 0.0246, on y-positions 0.2542, elsewhere 0.0828; |u|/n = 0.086749
+formula: Iq=0.012036 Is=0.019394 Ib=0.026939 e=0.9345 pi=1.2200
+n=   10000: Iq=0.012443 Is=0.019927 Ib=0.027870  Ib>=max(Iq,Is): True  e=0.9498 pi=1.2316
+n=  100000: Iq=0.012092 Is=0.019453 Ib=0.027055  Ib>=max(Iq,Is): True  e=0.9363 pi=1.2216
+n= 1000000: Iq=0.012044 Is=0.019402 Ib=0.026955  Ib>=max(Iq,Is): True  e=0.9348 pi=1.2202
+n=10000000: Iq=0.012037 Is=0.019395 Ib=0.026941  Ib>=max(Iq,Is): True  e=0.9345 pi=1.2200

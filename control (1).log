@@ -1,0 +1,5 @@
+control kappa=0, e=1.0: T = 0.2355004786  (ref 0.2355004786)  diff -4.58e-11
+control kappa=0, e=0.8: T = 0.2355004786  (ref 0.2355004786)  diff -4.58e-11
+control kappa=0, e=0.5: T = 0.2355004786  (ref 0.2355004786)  diff -4.58e-11
+control e=1, free kappa: T = 0.2355004786  kappa = 0.00000
+control direct eval of BBSS point: 0.2355004786
