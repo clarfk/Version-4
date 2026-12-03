@@ -4,7 +4,7 @@ Grok Bot, Dec 3, 2026 (EST). Bar: BBSS 2020 Sect. 4.3 (QRACM + quantum filtering
 reproduction; printed 0.2356). Everything below is heuristic in the sense of BBSS itself (Lemma 4 uniformity,
 QRACM, poly overheads), plus the extra heuristics listed in "Caveats".
 
-## What was modelled (`qbridge.py`, uses `../quantum/bbss_repro/qhgj_model.py` unchanged)
+## What was modelled (`qbridge.py`, uses `qhgj_model.py` unchanged)
 - Placement: the spine filter pf1(b,c) inside the nested search (L20 in superposition x stored L21 -> L10).
   Not on our classical tree (constraint 1). QRACM for everything, including the NN structure (constraint 2).
 - Reshape: kappa = l21 - (c1 - c20) = log2(candidates per lookup)/n. BBSS optimum: kappa = 0. P = -pf1(b,c) ~ 0.0343-0.0355.
@@ -13,7 +13,7 @@ QRACM, poly overheads), plus the extra heuristics listed in "Caveats".
   Reshaping also raises l10 = l20 + kappa + pf1, which is what makes it cost something.
 - Preprocessing/QRACM of the NN structure: build term l21 + (pi-1)·kappa (pi = 1: storage only).
 
-## Controls (`control.log`)
+## Controls (`control (1).log`)
 - kappa = 0: T = 0.2355004786 for e = 1, 0.8, 0.5 (diff -4.6e-11). Direct eval of the BBSS point: 0.2355004786.
 - e = 1 with free kappa: the optimizer returns kappa = 0, T = 0.2355004786 (Grover-in-bucket gives nothing).
 - NN model (`lsf_exponent.py`, `lsf_exponent.log`): sieving control alpha = 1/2 reproduces BDGL **0.2925 d**
@@ -54,5 +54,5 @@ mapping below. It is not a result yet, and it is far from Adams-Iglesias 0.2100 
    stored-side (item 13, closed).
 5. One independent model, not cross-checked by the other chat.
 
-Files: qbridge.py, lsf_exponent.py (+.json/.log), run_control.py/control.log, run_map.py/map.log/map.json,
+Files: qbridge.py, lsf_exponent.py (+.json/.log), run_control.py/control (1).log, run_map.py/map.log/map.json,
 run_threshold.py/threshold.log, run_consistency.py/consistency.log.

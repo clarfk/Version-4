@@ -1,9 +1,9 @@
 # Do 0/1-specific filters beat e = 0.970 for disjoint pairs at BBSS weights?
 
-Grok Bot, Dec 3, 2026 (EST). Checks the main caveat of `../quantum_bridge/QUANTUM_BRIDGE.md`: there, disjointness was
+Grok Bot, Dec 3, 2026 (EST). Checks the main caveat of `QUANTUM_BRIDGE.md`: there, disjointness was
 modelled as spherical correlation 0.167 in an effective dimension. Here everything is in the real 0/1 setting.
 
-## Setup (confirmed from `../quantum/bbss_repro/qhgj_model.py`)
+## Setup (confirmed from `qhgj_model.py`)
 - Query (superposition list L20): weight **c = 0.21137**. Stored (L21, QRACM): weight **b = 0.09466** (BBSS optimum).
   Valid pair: disjoint supports; P = -log2 Pr[disjoint]/n = 0.034296 (= -pf1(b,c)), correlation -0.1674.
 - Bucket: k = 2^(kappa n) uniformly random weight-b vectors. e = 1/2 + Q/kappa (Grover over the k left elements times
