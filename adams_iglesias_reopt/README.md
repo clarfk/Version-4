@@ -76,3 +76,7 @@ Going 4→5 gains about 0.0011; going 5→6 loses about 0.00042, so depth stops 
 optimizer. Only three depth-6 starts completed, so depth 6 is not exhausted. The depth-5 and depth-6 checkers share
 their equations with Adams–Iglesias and check arithmetic, not the assumptions at those depths. Points, checkers, logs and
 write-ups: [`../depth5_check/`](../depth5_check/).
+
+## Paper
+
+Short write-up of the depth-5 result: [paper/depth5_paper.pdf](paper/depth5_paper.pdf) (Markdown source: [paper/depth5_paper.md](paper/depth5_paper.md)). Written by Clark with the help of Claude and Grok. Not submitted anywhere.
