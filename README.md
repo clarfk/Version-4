@@ -1,5 +1,6 @@
 # Subset-sum exponent results
 
+
 Verified computations around the best-known times for random subset sum at density 1. None of these is a record unless stated.
 
 ## Result 1. Classical: 0.260209839070
@@ -14,11 +15,11 @@ A faster pair search inside BBSS's quantum algorithm improves the QRACM exponent
 
 Files and checks: [`quantum_bridge/`](quantum_bridge/).
 
-## Result 3. Adams–Iglesias re-optimization: 0.209420541008162
+## Result 3. Adams–Iglesias re-optimization, depth 5: 0.2082363
 
-Re-optimizing the published 3-label Adams–Iglesias QRACM model lowers their **0.2099947** to **0.209420541008162**. Same tree, same inequalities; only the parameter values change. Conditional on their unrefereed assumptions 3.3–3.5 and QRACM. Confirmed three ways (their checker with the new point, their original checker with only the numbers swapped, and an evaluator written from the paper).
+Re-optimizing the published Adams–Iglesias QRACM model lowers their **0.2099947** to **0.2082363** at tree depth 5 (alphabet −2..2, 3 labels). This is a **verified improvement within the Adams–Iglesias model with QRACM**, conditional on their unrefereed Assumptions 3.3–3.4. **Not a record.** Depth 6 was also run and is worse (best 0.2086538), so depth 5 is the sweet spot here. The 0.2082363 point passes an exact interval-arithmetic checker (630 strict inequalities) and was reproduced by an independent evaluator.
 
-Files and checks: [`adams_iglesias_reopt/`](adams_iglesias_reopt/).
+The earlier depth-4 re-optimization (0.209420541008162, confirmed three ways) is kept in [`adams_iglesias_reopt/`](adams_iglesias_reopt/); the depth-5 and depth-6 points, checkers and logs are in [`depth5_check/`](depth5_check/).
 
 ## Also
 

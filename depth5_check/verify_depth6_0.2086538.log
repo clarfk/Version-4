@@ -1,0 +1,10 @@
+PASS: QRACM exact probability laws and all finite resource inequalities
+Interval precision: 100 decimal digits
+Time exponent upper bound: 0.208653844463938
+Total-space exponent upper bound: 0.208653844463938
+Implicit preparation upper bound: 0.208653843440356
+Target exponent: 0.2086539
+Target margin lower bound: 0.000000055536062125
+Minimum positive margin lower bound: 0.000000004600969168
+Checked strict inequalities: 1271
+Algorithmic assumptions remain conditional, as stated in the paper.

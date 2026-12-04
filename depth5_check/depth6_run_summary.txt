@@ -1,0 +1,7 @@
+T 0.20865384446426755 S 0.20865384446426755 G0 0.2086538434403465 gmin 1.9869455941678993e-08  nterms 538
+ within 1e-06 47
+ within 0.001 106
+ within 0.01 155
+ tied: ['didx 2', 'didx 26', 'didx 30', 'didx 4', 'didx 5', 'didx 6', 'iridx 1', 'iridx 3', 'repc 11', 'repc 12', 'repc 13', 'repc 14', 'repc 16', 'repc 19', 'repc 2', 'repc 20', 'repc 21', 'repc 22', 'repc 23', 'repc 24', 'repc 25', 'repc 26', 'repc 27', 'repc 28', 'repc 29', 'repc 30', 'repc 4', 'repc 43', 'repc 47', 'repc 48', 'repc 49', 'repc 5', 'repc 50', 'repc 52', 'repc 53', 'repc 55', 'repc 56', 'repc 57', 'repc 58', 'repc 6', 'repc 60', 'repc 61', 'repc 9', 'repq 2', 'repq 4', 'repq 5', 'repq 6']
+ path mod: [1.0, 0.6858, 0.5277, 0.3258, 0.1177, 0.0491, 0.0]  lists: [0.0, 0.3573, 0.4032, 0.4136, 0.4142, 0.4145, 0.322]
+ bh 0.1417113027418797  G: {63: 0.0, 31: 0.0, 15: 0.00018, 7: 0.00053, 3: 0.00667, 1: 0.03001, 0: 0.20865}

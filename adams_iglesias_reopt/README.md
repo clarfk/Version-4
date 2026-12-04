@@ -1,6 +1,6 @@
-# A better point for Adams–Iglesias's QRACM construction: 0.2099947 → 0.2094205
+# Better points for Adams–Iglesias's QRACM construction: 0.2099947 → 0.2094205 (depth 4) → 0.2082363 (depth 5)
 
-**Our verified result inside their framework. It is conditional on their unrefereed assumptions and QRACM, and it is
+**Our verified results inside their framework (the depth-5 result is at the end of this file). It is conditional on their unrefereed assumptions and QRACM, and it is
 not a record.**
 
 Dec 3, 2026. Re-optimization by Grok; independent checks by Claude.
@@ -57,3 +57,22 @@ To check it yourself: `python3 verify_K3_s0_a0.py` (Python 3, mpmath 1.3.0). It 
 - `original_verifier_with_new_point.py`, `.log`: their original checker with only the numbers swapped.
 - `paper_eval.py`, `paper_eval.log`: Claude's evaluator from the paper's formulas.
 - `AI_BRIDGE.md`, `grok_recost.log`: Grok's writeup (eq. (14) analysis, the label runs) and re-cost.
+
+## Depth 5 is the sweet spot (0.2082363)
+
+The same model with one more level on the implicit path (depth 5, alphabet {−2..2}, 3 labels, source fraction 1/3)
+lowers the time exponent further. Everything is within the Adams–Iglesias model with QRACM and conditional on their
+Assumptions 3.3–3.4. It is a verified improvement, not a record.
+
+| depth | time exponent | note |
+|---|---|---|
+| 4, published | 0.2099944 | their checker |
+| 4, this folder's point | 0.2094205 | version their checker accepts |
+| 4, other chat's certified point | 0.2094038 | a different depth-4 point |
+| **5** | **0.2082363** | polished point; 630 strict inequalities, interval-arithmetic PASS |
+| 6 | 0.2086538 | best of the runs; **worse** than depth 5 (+0.00042) |
+
+Going 4→5 gains about 0.0011; going 5→6 loses about 0.00042, so depth stops paying after 5 in this model with this
+optimizer. Only three depth-6 starts completed, so depth 6 is not exhausted. The depth-5 and depth-6 checkers share
+their equations with Adams–Iglesias and check arithmetic, not the assumptions at those depths. Points, checkers, logs and
+write-ups: [`../depth5_check/`](../depth5_check/).
