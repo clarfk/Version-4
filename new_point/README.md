@@ -22,3 +22,21 @@ joins 4–6 tied. Needs Esser's `jointtrees` on PYTHONPATH.
 
 Found by Grok's multi-start search (the "nested grouping" idea); re-costed independently three times
 (Grok's re-cost, our compiled model, and this script).
+
+## Independent C check of the filter-cost arithmetic
+
+The C program in `crosscheck/time.c` independently confirms only the filter-cost arithmetic. List sizes and tree
+structure come from Esser's evaluator, the same setup the memory-capped points used. Joins 5 and 6 have tiny
+margins (about 4×10⁻⁷ and 6×10⁻¹⁰). These checks confirm the arithmetic, not that six labels are allowed; that
+rests on reading Howgrave-Graham's filters as working for any finite label set.
+
+```sh
+# Rebuild the checked-in inputs (needs Esser's jointtrees on PYTHONPATH)
+python3 new_point/export_inputs_k6.py
+
+gcc -O2 -DK=6 -o time crosscheck/time.c -lm
+./time new_point/inputs_K6.txt          # prints 0.2602098391
+```
+
+The default three-label build is unchanged: `gcc -O2 -o time crosscheck/time.c -lm` still scores the memory-capped
+inputs in `crosscheck/`.

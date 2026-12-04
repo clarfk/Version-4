@@ -8,7 +8,9 @@
 #include <string.h>
 #include <math.h>
 #define N 7
+#ifndef K
 #define K 3
+#endif
 static double mi_terms(double J[N][N], double th[], double *bx, double *by) {
     double pz[K] = {0}, pza[K][N] = {{0}}, pzb[K][N] = {{0}}, pa[N] = {0}, pb[N] = {0}, cond[K][N][N];
     for (int a = 0; a < N; a++) for (int b = 0; b < N; b++) {
