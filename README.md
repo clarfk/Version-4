@@ -7,7 +7,7 @@ Verified computations around the best-known times for random subset sum at densi
 
 Esser's depth-6 tree (digits −3..3, two parts) with six label sets per filter, instead of three. Time exponent **0.260209839070**, against a three-set re-cost of the same tree of **0.2602282365**. Esser's published record with his own filters is **0.26194694** (ePrint 2026/2997). This is **our verified result, not a record**.
 
-Details, the memory-curve points, and how to check them: [`CLASSICAL.md`](CLASSICAL.md), [`new_point/`](new_point/), and the full write-up [`paper.md`](paper.md) ([PDF](paper.pdf)).
+Details, the memory-curve points, and how to check them: [`CLASSICAL.md`](CLASSICAL.md), [`new_point/`](new_point/), and the full write-up [`paper.md`](paper.md) ([PDF](paper.pdf)). The checking-vs-output test is in [`classical_open_problem.md`](classical_open_problem.md).
 
 ## Result 2. Quantum bridge (BBSS): ≈ 0.23522
 
@@ -24,3 +24,5 @@ The earlier depth-4 re-optimization (0.209420541008162, confirmed three ways) is
 ## Also
 
 [`NEGATIVE_RESULTS.md`](NEGATIVE_RESULTS.md) lists the searches that did not lower the time, with numbers and who checked what.
+
+[`classical_open_problem.md`](classical_open_problem.md) reports the checking-vs-output test (Dec 5, 2026): the six-label point is not output-limited, but bucketing ties checking, so lowering only checking leaves the time at 0.2602098391.

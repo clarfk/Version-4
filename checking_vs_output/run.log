@@ -1,0 +1,101 @@
+
+== six-label K=6: feasible=True runs=0.000000000 TIME=0.2602098391  what-if(checking -> Lout)=0.2602098391  what-if(checking free)=0.2602098391
+  join 0: no filter, time 0.258939778
+  join 1: bucketL 0.251889648 bucketR 0.251889648 check 0.255903944 Lout 0.248806455 gap(check-Lout) +0.007097 gap(check-bucket) +4.01e-03 time 0.255903944
+  join 2: bucketL 0.256721171 bucketR 0.256721171 check 0.258664191 Lout 0.240932940 gap(check-Lout) +0.017731 gap(check-bucket) +1.94e-03 time 0.258664191
+  join 3: bucketL 0.259994920 bucketR 0.259994920 check 0.260114280 Lout 0.221604873 gap(check-Lout) +0.038509 gap(check-bucket) +1.19e-04 time 0.260114280
+  join 4: bucketL 0.260209839 bucketR 0.260209839 check 0.260209839 Lout 0.188273560 gap(check-Lout) +0.071936 gap(check-bucket) -1.68e-11 time 0.260209839
+  join 5: bucketL 0.260209839 bucketR 0.260209839 check 0.260209839 Lout 0.212533848 gap(check-Lout) +0.047676 gap(check-bucket) -9.21e-11 time 0.260209839
+  join 6: bucketL 0.260209839 bucketR 0.260209839 check 0.260209838 Lout None gap(check-Lout) n/a gap(check-bucket) -4.04e-10 time 0.260209839
+
+== three-set comparison point: feasible=True runs=0.000000000 TIME=0.2602282365  what-if(checking -> Lout)=0.2602282362  what-if(checking free)=0.2602282362
+  join 0: no filter, time 0.260071367
+  join 1: bucketL 0.259315502 bucketR 0.259315502 check 0.260033329 Lout 0.257817001 gap(check-Lout) +0.002216 gap(check-bucket) +7.18e-04 time 0.260033329
+  join 2: bucketL 0.259940187 bucketR 0.259940188 check 0.260124697 Lout 0.236409875 gap(check-Lout) +0.023715 gap(check-bucket) +1.85e-04 time 0.260124697
+  join 3: bucketL 0.260219829 bucketR 0.260219829 check 0.260223634 Lout 0.204060120 gap(check-Lout) +0.056164 gap(check-bucket) +3.81e-06 time 0.260223634
+  join 4: bucketL 0.260228235 bucketR 0.260228235 check 0.260228236 Lout 0.188346018 gap(check-Lout) +0.071882 gap(check-bucket) +6.73e-10 time 0.260228236
+  join 5: bucketL 0.260228236 bucketR 0.260228236 check 0.260228237 Lout 0.212310916 gap(check-Lout) +0.047917 gap(check-bucket) +3.44e-10 time 0.260228237
+  join 6: bucketL 0.260228233 bucketR 0.260228233 check 0.260228232 Lout None gap(check-Lout) n/a gap(check-bucket) -3.60e-10 time 0.260228233
+
+== memory 0.2400 (K=3): feasible=True runs=0.000000000 TIME=0.2602285298  what-if(checking -> Lout)=0.2602284334  what-if(checking free)=0.2602284334
+  join 0: no filter, time 0.239872815
+  join 1: bucketL 0.239752990 bucketR 0.239752990 check 0.244673487 Lout 0.239844238 gap(check-Lout) +0.004829 gap(check-bucket) +4.92e-03 time 0.244673487
+  join 2: bucketL 0.248569397 bucketR 0.248566139 check 0.257132308 Lout 0.239883842 gap(check-Lout) +0.017248 gap(check-bucket) +8.56e-03 time 0.257132308
+  join 3: bucketL 0.260164433 bucketR 0.260164547 check 0.260200628 Lout 0.222372267 gap(check-Lout) +0.037828 gap(check-bucket) +3.61e-05 time 0.260200628
+  join 4: bucketL 0.260228380 bucketR 0.260228380 check 0.260228439 Lout 0.188345912 gap(check-Lout) +0.071883 gap(check-bucket) +5.90e-08 time 0.260228439
+  join 5: bucketL 0.260228433 bucketR 0.260228433 check 0.260228530 Lout 0.212311324 gap(check-Lout) +0.047917 gap(check-bucket) +9.64e-08 time 0.260228530
+  join 6: bucketL 0.260228328 bucketR 0.260228328 check 0.260228455 Lout None gap(check-Lout) n/a gap(check-bucket) +1.27e-07 time 0.260228455
+
+== memory 0.2375 (K=3): feasible=True runs=0.000000000 TIME=0.2602304516  what-if(checking -> Lout)=0.2602301743  what-if(checking free)=0.2602301743
+  join 0: no filter, time 0.237498998
+  join 1: bucketL 0.237498197 bucketR 0.237498197 check 0.239437090 Lout 0.237498849 gap(check-Lout) +0.001938 gap(check-bucket) +1.94e-03 time 0.239437090
+  join 2: bucketL 0.242697045 bucketR 0.242697282 check 0.255923218 Lout 0.237499254 gap(check-Lout) +0.018424 gap(check-bucket) +1.32e-02 time 0.255923218
+  join 3: bucketL 0.260228761 bucketR 0.260228757 check 0.260229621 Lout 0.223789412 gap(check-Lout) +0.036440 gap(check-bucket) +8.60e-07 time 0.260229621
+  join 4: bucketL 0.260230174 bucketR 0.260230174 check 0.260230452 Lout 0.188819220 gap(check-Lout) +0.071411 gap(check-bucket) +2.77e-07 time 0.260230452
+  join 5: bucketL 0.260230143 bucketR 0.260230143 check 0.260230307 Lout 0.212356565 gap(check-Lout) +0.047874 gap(check-bucket) +1.64e-07 time 0.260230307
+  join 6: bucketL 0.260230109 bucketR 0.260230109 check 0.260230361 Lout None gap(check-Lout) n/a gap(check-bucket) +2.52e-07 time 0.260230361
+
+== memory 0.2350 (K=3): feasible=True runs=0.000000000 TIME=0.2602537837  what-if(checking -> Lout)=0.2602537798  what-if(checking free)=0.2602537798
+  join 0: no filter, time 0.234999788
+  join 1: bucketL 0.234999604 bucketR 0.234999604 check 0.236615764 Lout 0.234999743 gap(check-Lout) +0.001616 gap(check-bucket) +1.62e-03 time 0.236615764
+  join 2: bucketL 0.236803522 bucketR 0.236803536 check 0.253943887 Lout 0.234999826 gap(check-Lout) +0.018944 gap(check-bucket) +1.71e-02 time 0.253943887
+  join 3: bucketL 0.260253476 bucketR 0.260253476 check 0.260253661 Lout 0.226904072 gap(check-Lout) +0.033350 gap(check-bucket) +1.85e-07 time 0.260253661
+  join 4: bucketL 0.260253764 bucketR 0.260253764 check 0.260253773 Lout 0.190431332 gap(check-Lout) +0.069822 gap(check-bucket) +8.53e-09 time 0.260253773
+  join 5: bucketL 0.260253780 bucketR 0.260253780 check 0.260253784 Lout 0.212560629 gap(check-Lout) +0.047693 gap(check-bucket) +3.89e-09 time 0.260253784
+  join 6: bucketL 0.260253693 bucketR 0.260253693 check 0.260253760 Lout None gap(check-Lout) n/a gap(check-bucket) +6.72e-08 time 0.260253760
+
+== memory 0.2325 (K=3): feasible=True runs=0.000000000 TIME=0.2603129253  what-if(checking -> Lout)=0.2603128303  what-if(checking free)=0.2603128303
+  join 0: no filter, time 0.232499899
+  join 1: bucketL 0.232499803 bucketR 0.232499803 check 0.233775071 Lout 0.232499881 gap(check-Lout) +0.001275 gap(check-bucket) +1.28e-03 time 0.233775071
+  join 2: bucketL 0.232507316 bucketR 0.232507285 check 0.250796170 Lout 0.232499939 gap(check-Lout) +0.018296 gap(check-bucket) +1.83e-02 time 0.250796170
+  join 3: bucketL 0.260312595 bucketR 0.260312595 check 0.260312723 Lout 0.230170043 gap(check-Lout) +0.030143 gap(check-bucket) +1.28e-07 time 0.260312723
+  join 4: bucketL 0.260312775 bucketR 0.260312775 check 0.260312839 Lout 0.192183253 gap(check-Lout) +0.068130 gap(check-bucket) +6.38e-08 time 0.260312839
+  join 5: bucketL 0.260312830 bucketR 0.260312830 check 0.260312925 Lout 0.212896360 gap(check-Lout) +0.047417 gap(check-bucket) +9.50e-08 time 0.260312925
+  join 6: bucketL 0.260312713 bucketR 0.260312713 check 0.260312855 Lout None gap(check-Lout) n/a gap(check-bucket) +1.41e-07 time 0.260312855
+
+== memory 0.2300 (K=3): feasible=True runs=0.000000000 TIME=0.2605349837  what-if(checking -> Lout)=0.2605239948  what-if(checking free)=0.2605239948
+  join 0: no filter, time 0.230000334
+  join 1: bucketL 0.230000334 bucketR 0.230000334 check 0.231268933 Lout 0.230000228 gap(check-Lout) +0.001269 gap(check-bucket) +1.27e-03 time 0.231268933
+  join 2: bucketL 0.230000228 bucketR 0.230000228 check 0.248890100 Lout 0.230000248 gap(check-Lout) +0.018890 gap(check-bucket) +1.89e-02 time 0.248890100
+  join 3: bucketL 0.258757177 bucketR 0.258757177 check 0.259902385 Lout 0.230000308 gap(check-Lout) +0.029902 gap(check-bucket) +1.15e-03 time 0.259902385
+  join 4: bucketL 0.260523995 bucketR 0.260523851 check 0.260534984 Lout 0.195033555 gap(check-Lout) +0.065501 gap(check-bucket) +1.10e-05 time 0.260534984
+  join 5: bucketL 0.260521689 bucketR 0.260521689 check 0.260521887 Lout 0.213814215 gap(check-Lout) +0.046708 gap(check-bucket) +1.98e-07 time 0.260521887
+  join 6: bucketL 0.260521744 bucketR 0.260521744 check 0.260522157 Lout None gap(check-Lout) n/a gap(check-bucket) +4.13e-07 time 0.260522157
+
+== memory 0.2275 (K=3): feasible=True runs=0.000000000 TIME=0.2608886412  what-if(checking -> Lout)=0.2608815654  what-if(checking free)=0.2608815654
+  join 0: no filter, time 0.227500428
+  join 1: bucketL 0.227500428 bucketR 0.227500428 check 0.228574218 Lout 0.227500260 gap(check-Lout) +0.001074 gap(check-bucket) +1.07e-03 time 0.228574218
+  join 2: bucketL 0.227500260 bucketR 0.227500260 check 0.245202890 Lout 0.227500230 gap(check-Lout) +0.017703 gap(check-bucket) +1.77e-02 time 0.245202890
+  join 3: bucketL 0.253489224 bucketR 0.253489224 check 0.258289847 Lout 0.227500210 gap(check-Lout) +0.030790 gap(check-bucket) +4.80e-03 time 0.258289847
+  join 4: bucketL 0.260881529 bucketR 0.260881565 check 0.260888641 Lout 0.198880367 gap(check-Lout) +0.062008 gap(check-bucket) +7.08e-06 time 0.260888641
+  join 5: bucketL 0.260880699 bucketR 0.260880699 check 0.260880818 Lout 0.215295647 gap(check-Lout) +0.045585 gap(check-bucket) +1.19e-07 time 0.260880818
+  join 6: bucketL 0.260880619 bucketR 0.260880619 check 0.260881004 Lout None gap(check-Lout) n/a gap(check-bucket) +3.85e-07 time 0.260881004
+
+== memory 0.2250 (K=3): feasible=True runs=0.000000000 TIME=0.2613045039  what-if(checking -> Lout)=0.2613036030  what-if(checking free)=0.2613036030
+  join 0: no filter, time 0.225000488
+  join 1: bucketL 0.225000488 bucketR 0.225000488 check 0.225914900 Lout 0.225000341 gap(check-Lout) +0.000915 gap(check-bucket) +9.14e-04 time 0.225914900
+  join 2: bucketL 0.225000341 bucketR 0.225000341 check 0.241697020 Lout 0.225000444 gap(check-Lout) +0.016697 gap(check-bucket) +1.67e-02 time 0.241697020
+  join 3: bucketL 0.248432072 bucketR 0.248432072 check 0.256804275 Lout 0.225000750 gap(check-Lout) +0.031804 gap(check-bucket) +8.37e-03 time 0.256804275
+  join 4: bucketL 0.261303574 bucketR 0.261303574 check 0.261304504 Lout 0.202856296 gap(check-Lout) +0.058448 gap(check-bucket) +9.30e-07 time 0.261304504
+  join 5: bucketL 0.261303420 bucketR 0.261303420 check 0.261303826 Lout 0.216928794 gap(check-Lout) +0.044375 gap(check-bucket) +4.05e-07 time 0.261303826
+  join 6: bucketL 0.261303603 bucketR 0.261303603 check 0.261304454 Lout None gap(check-Lout) n/a gap(check-bucket) +8.51e-07 time 0.261304454
+
+== memory 0.2200 (K=3): feasible=True runs=0.000000000 TIME=0.2623988309  what-if(checking -> Lout)=0.2623983188  what-if(checking free)=0.2623983188
+  join 0: no filter, time 0.220000513
+  join 1: bucketL 0.220000513 bucketR 0.220000513 check 0.220691159 Lout 0.220000320 gap(check-Lout) +0.000691 gap(check-bucket) +6.91e-04 time 0.220691159
+  join 2: bucketL 0.220000320 bucketR 0.220000320 check 0.235023965 Lout 0.220000326 gap(check-Lout) +0.015024 gap(check-bucket) +1.50e-02 time 0.235023965
+  join 3: bucketL 0.238664187 bucketR 0.238664187 check 0.254078431 Lout 0.220000424 gap(check-Lout) +0.034078 gap(check-bucket) +1.54e-02 time 0.254078431
+  join 4: bucketL 0.262398098 bucketR 0.262398098 check 0.262398541 Lout 0.211382956 gap(check-Lout) +0.051016 gap(check-bucket) +4.43e-07 time 0.262398541
+  join 5: bucketL 0.262398319 bucketR 0.262398319 check 0.262398831 Lout 0.220000879 gap(check-Lout) +0.042398 gap(check-bucket) +5.12e-07 time 0.262398831
+  join 6: bucketL 0.261580090 bucketR 0.261580090 check 0.262217058 Lout None gap(check-Lout) n/a gap(check-bucket) +6.37e-04 time 0.262217058
+
+== memory 0.2175 (K=3): feasible=True runs=0.000000000 TIME=0.2632873758  what-if(checking -> Lout)=0.2632870527  what-if(checking free)=0.2632870527
+  join 0: no filter, time 0.217500490
+  join 1: bucketL 0.217500490 bucketR 0.217500490 check 0.218099502 Lout 0.217500235 gap(check-Lout) +0.000599 gap(check-bucket) +5.99e-04 time 0.218099502
+  join 2: bucketL 0.217500235 bucketR 0.217500235 check 0.231425771 Lout 0.217500281 gap(check-Lout) +0.013925 gap(check-bucket) +1.39e-02 time 0.231425771
+  join 3: bucketL 0.233220906 bucketR 0.233220906 check 0.252725499 Lout 0.217500244 gap(check-Lout) +0.035225 gap(check-bucket) +1.95e-02 time 0.252725499
+  join 4: bucketL 0.263285926 bucketR 0.263285926 check 0.263286340 Lout 0.216887129 gap(check-Lout) +0.046399 gap(check-bucket) +4.14e-07 time 0.263286340
+  join 5: bucketL 0.263287053 bucketR 0.263287053 check 0.263287376 Lout 0.217500776 gap(check-Lout) +0.045787 gap(check-bucket) +3.23e-07 time 0.263287376
+  join 6: bucketL 0.255769966 bucketR 0.255769966 check 0.261586815 Lout None gap(check-Lout) n/a gap(check-bucket) +5.82e-03 time 0.261586815
+
+wrote /tmp/Version-4-cvo/checking_vs_output/results.json
