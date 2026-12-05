@@ -1,0 +1,77 @@
+== 0. baseline model terms and decomposition (μ=0.2375, K=3)
+baseline TIME=0.260230451649 worst=-1.074e-07 cons=-1.074e-07 floor=2.721e-07
+  level 0: input                           0.2374989978
+  level 0: label matches                   0.2374981969
+  level 0: output L_0                      0.2374981969
+  join 1: bucketing (left list)            0.2374981969
+  join 1: bucketing (right list)           0.2374981969
+  join 1: checking                         0.2394370897
+  join 1: output L_1                       0.2374988493
+  join 2: bucketing (left list)            0.2426970455
+  join 2: bucketing (right list)           0.2426972823
+  join 2: checking                         0.2559232178
+  join 2: output L_2                       0.2374992538
+  join 3: bucketing (left list)            0.2602287609
+  join 3: bucketing (right list)           0.2602287573
+  join 3: checking                         0.2602296206
+  join 3: output L_3                       0.2237894118
+  join 4: bucketing (left list)            0.2602301743
+  join 4: bucketing (right list)           0.2602301743
+  join 4: checking                         0.2602304516
+  join 4: output L_4                       0.1888192204
+  join 5: bucketing (left list)            0.2602301431
+  join 5: bucketing (right list)           0.2602301431
+  join 5: checking                         0.2602303073
+  join 5: output L_5                       0.2123565647
+  join 6: bucketing (left list)            0.2602301093
+  join 6: bucketing (right list)           0.2602301093
+  join 6: checking                         0.2602303611
+decomp: feasible=True runs=0.0 max L (memory)=0.2374992538 bound=0.2375
+join |      L        ell        a          bx         by     slack(L-bx) | bucketL    bucketR    check      Lout      | join max
+  0  | no filter, time 0.2374989978
+  1  | 0.23749820 0.23555930 -0.00000000 -0.00000000 -0.00000000 +2.37e-01 | 0.2374981969 0.2374981969 0.2394370897 0.23749885 | 0.2394370897
+  2  | 0.23749885 0.21579924 0.01367187 0.00847367 0.00847344 +2.29e-01 | 0.2426970455 0.2426972823 0.2559232178 0.23749925 | 0.2559232178
+  3  | 0.23749925 0.18990653 0.07032137 0.04759186 0.04759187 +1.90e-01 | 0.2602287609 0.2602287573 0.2602296206 0.22378941 | 0.2602296206
+  4  | 0.22378941 0.12123486 0.13899503 0.10255427 0.10255427 +1.21e-01 | 0.2602301743 0.2602301743 0.2602304516 0.18881922 | 0.2602304516
+  5  | 0.18881922 0.00000024 0.26022973 0.18881881 0.18881881 +4.09e-07 | 0.2602301431 0.2602301431 0.2602303073 0.21235656 | 0.2602303073
+  6  | 0.21235656 0.00000002 0.26022984 0.21235629 0.21235629 +2.72e-07 | 0.2602301093 0.2602301093 0.2602303611        n/a | 0.2602303611
+
+== 1. FROZEN what-if (same x, bonus on, no re-opt). Time = max of model terms.
+case                                                              TIME          cut      worst      floor
+frozen j5 only (our numbering)                          0.260230451649    0.000e+00  -9.96e-05  -9.96e-05
+    join maxes: 1:0.2394370897 2:0.2559232178 3:0.2602296206 4:0.2602304516 5:0.2601301431 6:0.2602303611
+frozen j6 only (Claude join 5, if 0-based offset)       0.260230451649    0.000e+00  -9.97e-05  -9.97e-05
+    join maxes: 1:0.2394370897 2:0.2559232178 3:0.2602296206 4:0.2602304516 5:0.2602303073 6:0.2601301093
+frozen our {4,5,6} = Claude {3,4,5}                     0.260229620567    8.311e-07  -9.97e-05  -9.97e-05
+    join maxes: 1:0.2394370897 2:0.2559232178 3:0.2602296206 4:0.2601301743 5:0.2601301431 6:0.2601301093
+frozen our {3,4,5,6} = Claude {2,3,4,5} four tied       0.260130174303    1.003e-04  -9.97e-05  -9.97e-05
+    join maxes: 1:0.2394370897 2:0.2559232178 3:0.2601287609 4:0.2601301743 5:0.2601301431 6:0.2601301093
+frozen our {2,3,4,5} literal                            0.260230361061    9.059e-08  -9.96e-05  -9.96e-05
+    join maxes: 1:0.2394370897 2:0.2557232178 3:0.2601287609 4:0.2601301743 5:0.2601301431 6:0.2602303611
+
+== 2. RE-OPT (SLSQP, whole tree + K=3 labels, μ=0.2375, floor aug, κ=0, Δ=1e-4)
+-- reopt j5 only
+  j5_b0_aug rnd 0: T=0.260114973547 worst=-9.55e-07 54s
+  j5_b0_aug rnd 1: T=0.260114273420 worst=-5.24e-07 107s
+  j5_b0_aug rnd 2: T=0.260114225444 worst=-2.35e-07 159s
+  j5_b0_aug rnd 3: T=0.260114216381 worst=-8.65e-08 210s
+  j5_b0_aug rnd 4: T=0.260114209988 worst=-3.77e-08 257s
+  j5_b0_aug DONE best=0.26011420998831386 cut=0.0001162416609646888 258s
+-- reopt j6 only
+  j6_b0_aug rnd 0: T=0.260221620100 worst=-4.18e-07 53s
+  j6_b0_aug rnd 1: T=0.260221635850 worst=-2.57e-07 107s
+  j6_b0_aug rnd 2: T=0.260221646059 worst=-1.62e-07 159s
+  j6_b0_aug rnd 3: T=0.260221653343 worst=-1.09e-07 210s
+  j6_b0_aug rnd 4: T=0.260221660799 worst=-5.48e-08 258s
+  j6_b0_aug DONE best=None cut=None 258s
+-- reopt {4,5,6}
+  j456_b0_aug rnd 0: T=0.260077805880 worst=-6.49e-07 55s
+  j456_b0_aug rnd 1: T=0.260077781874 worst=-1.78e-07 107s
+  j456_b0_aug rnd 2: T=0.260077780753 worst=-4.06e-08 157s
+  j456_b0_aug DONE best=0.2600777807530772 cut=0.00015267089620135676 157s
+-- reopt {3,4,5,6} four tied
+  j3456_b0_aug rnd 0: T=0.260077231633 worst=-1.02e-07 56s
+  j3456_b0_aug rnd 1: T=0.260077234536 worst=-2.15e-08 105s
+  j3456_b0_aug rnd 2: T=0.260077234335 worst=-1.27e-08 152s
+  j3456_b0_aug DONE best=0.2600772343353318 cut=0.00015321731394674076 153s
+wrote verify_mu2375.json
