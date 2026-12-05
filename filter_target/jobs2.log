@@ -1,0 +1,78 @@
+j46_b0_aug d=0 T=0.2602098275 gain=0.000e+00 worst=-1.6e-10 114s
+j6_b0_aug d=0 T=0.2602098275 gain=0.000e+00 worst=-1.6e-10 114s
+j5_b0_aug d=0 T=0.2602098275 gain=0.000e+00 worst=-1.6e-10 114s
+j56_b0_aug d=0 T=0.2602098275 gain=0.000e+00 worst=-1.6e-10 114s
+j45_b0_aug d=0 T=0.2602098275 gain=0.000e+00 worst=-1.6e-10 115s
+j456_b0_aug d=0 T=0.2602098275 gain=0.000e+00 worst=-1.6e-10 115s
+j4_b0_aug d=0 T=0.2602098275 gain=0.000e+00 worst=-1.6e-10 115s
+j6_b0_aug d=1e-05 T=0.2602089979 gain=8.296e-07 worst=-3.9e-10 112s
+j456_b0_aug d=1e-05 T=0.2601945433 gain=1.528e-05 worst=-2.5e-10 116s
+j45_b0_aug d=1e-05 T=0.2601953741 gain=1.445e-05 worst=-9.9e-11 117s
+j5_b0_aug d=1e-05 T=0.2601982292 gain=1.160e-05 worst=-3.9e-10 167s
+j56_b0_aug d=1e-05 T=0.2601974388 gain=1.239e-05 worst=-5.9e-09 169s
+j4_b0_aug d=1e-05 T=0.2602069755 gain=2.852e-06 worst=-8.5e-10 221s
+j6_b0_aug d=3e-05 T=0.2602073423 gain=2.485e-06 worst=-6.6e-10 116s
+j46_b0_aug d=1e-05 T=0.2602061449 gain=3.683e-06 worst=-8.1e-11 231s
+j56_b0_aug d=3e-05 T=0.2601725551 gain=3.727e-05 worst=-4.7e-08 115s
+j45_b0_aug d=3e-05 T=0.2601664755 gain=4.335e-05 worst=-3.1e-10 171s
+j456_b0_aug d=3e-05 T=0.2601639762 gain=4.585e-05 worst=-2.1e-10 174s
+j5_b0_aug d=3e-05 T=0.2601750514 gain=3.478e-05 worst=-8.1e-09 173s
+j46_b0_aug d=3e-05 T=0.2601987973 gain=1.103e-05 worst=-2.2e-09 113s
+j4_b0_aug d=3e-05 T=0.2602012859 gain=8.542e-06 worst=-1.4e-09 172s
+j6_b0_aug d=0.0001 T=0.2602015848 gain=8.243e-06 worst=-9.1e-10 170s
+j45_b0_aug d=0.0001 T=0.2600654105 gain=1.444e-04 worst=-8.7e-10 115s
+j46_b0_aug d=0.0001 T=0.2601732344 gain=3.659e-05 worst=-7.8e-09 121s
+j456_b0_aug d=0.0001 T=0.2600570031 gain=1.528e-04 worst=-2.4e-09 174s
+j56_b0_aug d=0.0001 T=0.2600857528 gain=1.241e-04 worst=-7.5e-09 277s
+j5_b0_aug d=0.0001 T=0.2600941153 gain=1.157e-04 worst=-1.1e-08 228s
+j6_b0_aug d=0.0003 T=0.2601854402 gain=2.439e-05 worst=-8.4e-10 171s
+j4_b0_aug d=0.0001 T=0.2601815005 gain=2.833e-05 worst=-5.5e-09 178s
+j45_b0_aug d=0.0003 T=0.2597773339 gain=4.325e-04 worst=-2.9e-09 229s
+j456_b0_aug d=0.0003 T=0.2597514726 gain=4.584e-04 worst=-8.5e-09 234s
+j46_b0_aug 0.0003 infeasible -8.712096288832072e-08
+j6_b0_aug d=0.001 T=0.2601326526 gain=7.717e-05 worst=-3.7e-08 235s
+j56_b0_aug 0.0003 infeasible -7.46502450965636e-08
+j5_b0_aug 0.0003 infeasible -8.305312704237622e-08
+j4_b0_aug 0.0003 infeasible -1.2012511874104348e-07
+j456_bh_aug d=0 T=0.2602098275 gain=0.000e+00 worst=-1.6e-10 113s
+j45_b0_aug 0.001 infeasible -1.050980973360538e-06
+j5_bh_aug d=0 T=0.2602098275 gain=0.000e+00 worst=-1.6e-10 112s
+j4_bh_aug d=0 T=0.2602098275 gain=0.000e+00 worst=-1.6e-10 112s
+j456_bh_aug d=1e-05 T=0.2601995412 gain=1.029e-05 worst=-1.5e-08 109s
+j6_bh_aug d=0 T=0.2602098275 gain=0.000e+00 worst=-1.6e-10 112s
+j456_b0_aug 0.001 infeasible -2.3621352696068243e-07
+j45_bh_aug d=0 T=0.2602098275 gain=0.000e+00 worst=-1.6e-10 113s
+j6_bh_aug d=1e-05 T=0.2602093144 gain=5.131e-07 worst=-6.4e-11 84s
+j5_bh_aug d=1e-05 T=0.2602019293 gain=7.898e-06 worst=-1.5e-10 114s
+j456_bh_aug d=3e-05 T=0.2601789759 gain=3.085e-05 worst=-2.8e-10 111s
+j6_b0_aug 0.003 infeasible -5.795830020360881e-07
+j56_bh_aug d=0 T=0.2602098275 gain=0.000e+00 worst=-1.6e-10 112s
+j4_bh_aug d=1e-05 T=0.2602079560 gain=1.872e-06 worst=-5.3e-10 172s
+j46_bh_aug d=0 T=0.2602098275 gain=0.000e+00 worst=-1.6e-10 114s
+j45_bh_aug d=1e-05 T=0.2602000565 gain=9.771e-06 worst=-8.9e-11 167s
+j6_bh_aug d=3e-05 T=0.2602082897 gain=1.538e-06 worst=-2.0e-10 170s
+j5_bh_aug d=3e-05 T=0.2601861433 gain=2.368e-05 worst=-2.6e-09 172s
+j56_bh_aug d=1e-05 T=0.2602014140 gain=8.414e-06 worst=-7.0e-09 118s
+j456_bh_aug d=0.0001 T=0.2601070028 gain=1.028e-04 worst=-1.0e-09 170s
+j4_bh_aug d=3e-05 T=0.2602042187 gain=5.609e-06 worst=-5.5e-10 116s
+j46_bh_aug d=1e-05 T=0.2602074429 gain=2.385e-06 worst=-3.2e-10 116s
+j45_bh_aug d=3e-05 T=0.2601805195 gain=2.931e-05 worst=-1.5e-10 114s
+j6_bh_aug d=0.0001 T=0.2602047183 gain=5.109e-06 worst=-1.1e-08 115s
+j56_bh_aug d=3e-05 T=0.2601845999 gain=2.523e-05 worst=-4.5e-10 116s
+j456_bh_aug d=0.0003 T=0.2599014710 gain=3.084e-04 worst=-3.0e-08 174s
+j45_bh_aug d=0.0001 T=0.2601121852 gain=9.764e-05 worst=-8.8e-10 119s
+j5_bh_aug d=0.0001 T=0.2601309891 gain=7.884e-05 worst=-6.2e-09 222s
+j4_bh_aug d=0.0001 T=0.2601912060 gain=1.862e-05 worst=-1.0e-08 252s
+j46_bh_aug d=3e-05 T=0.2602026798 gain=7.148e-06 worst=-6.7e-10 188s
+E1205 13:57:43.574581  866938 slow_operation_alarm.cc:74] 
+********************************
+[Compiling module jit__evaluate for CPU] Very slow compile? If you want to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+********************************
+E1205 13:57:45.196809  865915 slow_operation_alarm.cc:141] The operation took 2m57.952034251s
+
+********************************
+[Compiling module jit__evaluate for CPU] Very slow compile? If you want to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+********************************
+j6_bh_aug d=0.0003 T=0.2601946421 gain=1.519e-05 worst=-9.9e-09 361s
+j56_bh_aug d=0.0001 T=0.2601258248 gain=8.400e-05 worst=-5.4e-09 366s
+j45_bh_aug d=0.0003 T=0.2599173296 gain=2.925e-04 worst=-3.1e-09 381s
