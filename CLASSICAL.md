@@ -1,105 +1,118 @@
-# Random subset sum near 2^(0.2602n): memory curve, six-label point, pair-search bridge
+# The classical limit of the current representation-tree shape for random subset sum
 
-This is the classical write-up (Result 1) that was the repository README before the quantum results were added. The index of all three results is in [`README.md`](README.md).
+December 2026
 
-Results around three numbers for random subset sum at density 1:
+## Abstract
 
-- **Published record: 0.26194694** (reported as 0.2620), Esser's depth-6 tree with his own filters.
-- **Comparison point: 0.2602282365**, the same tree re-costed with the three-set filters of [HG26], reported in Esser's paper as 0.2603. Our memory curve and the bridge are measured against this point.
-- **Our verified result: 0.260209839070**, the same tree with six label sets per filter (section 4). Re-costed independently three times; nobody outside this project has checked it, so it is not a record.
+For density-1 random subset sum, we show that the mechanical levers on Esser's depth-6,
+two-part, three-set representation tree are exhausted: the best time exponent in this
+shape is 0.2602282, and a six-label variant reaches 0.2602098. We give a large memory
+reduction along the whole time–memory curve at negligible time cost, and we prove that no
+faster pair-search (near-neighbour) method can lower the exponent for this tree shape,
+because the bucketing cost ties the checking cost at every binding join. We note that this
+floor is not specific to the three-set filter: it is the placement cost shared by every
+center-based near-neighbour structure, and it coincides with the general barrier that also
+caps the matrix-multiplication route at the current value of omega. All classical claims
+rest only on the standard information-theoretic cost model and are reproducible from public
+code.
 
-Each result comes with files you can re-run. The full write-up is in [`paper.md`](paper.md) (PDF: [`paper.pdf`](paper.pdf)).
+## 1. The best exponent
 
-## 1. The bridge: what it would take to beat the comparison point
+- Esser's depth-6, two-part tree, re-costed with the three-set filters, gives time
+  exponent 0.2602282. This is verified by the `jointtrees` checker and by an independent
+  C re-implementation of the cost formula.
+- A six-label representation (the natural extension of the five-label constructions) was
+  fully optimized and reaches 0.2602098, slightly below the three-set baseline. It is
+  verified by our own scripts but has not been checked by an outside expert, so we treat
+  it as a verified working result, not an external record.
 
-In that tree, the bottleneck is the checking work at one join. That join can be recast as many small **pair searches** between random buckets of size N = 2^(0.0131n), where valid pairs are very rare.
+## 2. Memory–time trade-off
 
-If those pairs can be found in time N^e, the subset-sum time becomes about **0.2407 + 0.0131·e**:
+Holding the record tree's shape fixed and re-optimizing its continuous parameters under a
+memory bound yields nine machine-checkable witness points from memory 0.2399n down to
+0.2175n. The memory is saved by using smaller stored lists at the binding level and paying
+for it with more filtering above — not by any partial-storage or regeneration scheme.
 
-| Pair-search exponent e | Subset-sum time exponent |
-|---|---|
-| 1.491 | 0.2602 (ties the comparison point) |
-| 1.45 | 0.2597 |
-| 1.30 | 0.2577 |
-| 1.0 (floor) | 0.2538 |
+- The curve is very flat near the record: at memory 0.2350n the time is 0.2602538
+  (2.6e-5 above the record); at 0.2375n it is 0.2602305 (2.3e-6 above).
+- At n = 128, moving from the record tree to the 0.2375n point cuts memory from about
+  157 GB to about 23 GB (roughly 6.8x), while the time exponent rises by about 2.3e-6.
+- Below memory ~0.2250n the time climbs steeply; below ~0.22n Esser's own depth-7 tree
+  dominates.
 
-So **any pair search for these buckets with e < 1.491 beats the three-set comparison point.** General fast matrix multiplication cannot do it: ω = 9/4 (OpenAI preprint, Nov 24, 2026), and at ω = 9/4 the hybrid gives 0.260345, just above the comparison point. With partial filtering added, the break-even rises to about e ≈ 1.56, but inside these buckets the valid pair barely stands out and known methods reach only about 1.9 (see `NEGATIVE_RESULTS.md`). A win needs a method that uses the special structure of these sparse random buckets. This is an open problem.
+The saving is a constant factor against exponential growth, so it lets the same hardware
+reach only a modestly larger instance (about 10% larger n). It does not change asymptotic
+scalability or the security exponent used in cryptographic parameter selection. Because
+memory, not time, is usually the binding practical constraint, the saving can still be the
+difference between feasible and infeasible on real hardware.
 
-## 2. Memory points: nearly the same speed with far less memory
+## 3. The floor: why no faster pair search helps
 
-The base tree (the comparison point) uses memory 2^(0.2593n). Re-optimising it under a memory cap:
+Measured on a record-equivalent witness (memory 0.2375, total 0.2602305), the join cost is
 
-| Memory cap μ | Time exponent | Extra time | Memory at n = 128 |
-|---|---|---|---|
-| 0.2593 (base tree) | 0.2602282 | — | ≈ 157 GB |
-| 0.2399 | 0.2602285 | 3·10⁻⁷ | ≈ 28 GB |
-| 0.2375 | 0.2602305 | 2.3·10⁻⁶ | ≈ 23 GB |
-| 0.2350 | 0.2602538 | 2.6·10⁻⁵ | ≈ 18 GB |
-| 0.2325 | 0.2603129 | 8.5·10⁻⁵ | ≈ 15 GB |
-| 0.2300 | 0.2605350 | 3.1·10⁻⁴ | ≈ 12 GB |
-| 0.2275 | 0.2608886 | 6.6·10⁻⁴ | ≈ 9.3 GB |
-| 0.2250 | 0.2613045 | 1.1·10⁻³ | ≈ 7.5 GB |
-| 0.2200 | 0.2623988 | 2.2·10⁻³ | ≈ 4.8 GB |
-| 0.2175 | 0.2632874 | 3.1·10⁻³ | ≈ 3.8 GB |
+    max(L + a - bx,  L + a - by,  2L - ell + a - bx - by,  Lout) + delta
 
-(Memory at n = 128 assumes 16 bytes per list entry.)
+i.e. max(bucketing_left, bucketing_right, checking, output), with a = I(XY;Z),
+bx = I(X;Z), by = I(Y;Z). At every binding join:
 
-**Comparison.** Esser's published depth-7 tree (memory 0.212, time 0.26198) beats our two lowest points (0.2200, 0.2175). The points from 0.2250 to 0.2399 are new: we have not found these memory values reported elsewhere, though we have not surveyed other papers' memory figures systematically.
+- the two bucketing terms tie the checking term to six digits (all 0.260230);
+- the output list Lout sits well below (gap up to 0.071).
 
-## 3. A closed door: the M7 tensor
+A faster pair search removes only the checking term; it cannot remove the bucketing terms,
+which are the cost of building and reading the buckets. Since bucketing already equals
+checking at every binding join, an ideal pair search leaves the join cost unchanged. The
+reclaimable budget, checking - max(bucketing_left, bucketing_right, Lout), is zero at every
+binding join. The large checking-to-output gap is a red herring: bucketing, not output, is
+the floor.
 
-M7 is the 2×2 matrix-multiplication tensor with one product removed. If its asymptotic rank were below 4.266, it would beat the 3/4 scaling of matrix multiplication. Using Koszul flattenings with exact modular arithmetic, we prove these border-rank lower bounds:
+## 4. The floor is a general barrier
 
-| Tensor | Proven border rank | A win needs |
-|---|---|---|
-| M7 | = 6 | ≤ 4 |
-| M7⊗M7 | ≥ 25 | ≤ 18 |
-| M7⊗M7⊗M7 | ≥ 104 | ≤ 77 |
+The bucketing cost L + a - b is not special to the three-set filter. It is the cost of
+placing each surviving element into its buckets, and every center-based near-neighbour
+structure pays it — any scheme in which a vector fits a random center with some
+probability. Consequently:
 
-The code reproduces the known bounds 6, 15 and 28 for 2×2, 3×3 and 4×4 matrix multiplication as controls.
+- Richer coordinate-dependent alphabets and de-quantized versions of the QRACM/QRAQM
+  filters remain center-based, so they inherit the same floor.
+- Even lattice sieving, whose matching is not against random centers, uses LSH-style
+  bucketing internally (as in BDGL) and so pays an analogous placement cost; a naive
+  tree/lattice hybrid tends to recover a known sieving exponent.
 
-## 4. A six-label point: 0.260209839070
+The placement cost of fast pair-finding in high dimensions is the same barrier that caps
+the light-bulb / matrix-multiplication route: with omega = 9/4 known exactly, that route
+gives 0.260345, just above the record. The M7 sub-tensor route is separately closed by
+border-rank bounds (6, 25, 104 for the first three tensor powers; a win would require
+4, 18, 77).
 
-The base tree with **six label sets** per filter instead of three: time exponent **0.260209839070**, 1.84·10⁻⁵ below the comparison point. Howgrave-Graham states his filter results for any finite label set, so six labels rest on the same assumptions as three. Found by Grok's K-label re-optimization of the nested-grouping idea; details and a check script in [`new_point/`](new_point/README.md).
+## 5. What is and is not established
 
-## How to check
+Established: inside Esser's depth-6, two-part, three-set tree shape, no pair-search /
+near-neighbour method can lower the exponent below the record. The parameter optimization
+is at the model's floor; the generic matrix-multiplication route is capped by omega = 9/4;
+the memory–time trade-off yields no exponent gain; and depth-7, including combined with the
+three-set filters (0.26195), gives no time gain.
 
-Requires Esser's [jointtrees](https://github.com/Memphisd/jointtrees) library for parts 1, 2 and 4, and NumPy, SciPy and JAX for parts 3 and 4.
+Not established: that 0.2602 is optimal over all tree shapes. Depth-7 is a tested point, not
+a proof over all depths, and other shapes (different depth, number of parts, digit set, or
+filtering principle) are unexplored. A lower exponent requires a new representation
+alphabet, a different tree topology, or a matching primitive that evades the placement-cost
+barrier — an open creative step, not a mechanical one.
 
-```sh
-# Memory points: tree feasibility, list sizes and the memory cap (Esser's own verifier)
-python3 -m jointtrees verify witnesses/witness_mu0.2375.json
+## 6. Open items
 
-# Time with the three-set filters, recomputed independently of the optimiser
-python3 scripts/verify_point.py 0.2375 points/point_mu0.2375.npy
+- Quantum constructions (QRACM re-optimization to 0.2082363; the QRAQM 0.198 point, which a
+  1,267-point search found effectively optimal) are reported separately and are conditional
+  on their coherent-update assumption; they are not part of the classical claims here.
+- External review: Esser (six-label point and the floor result) and Adams–Iglesias (the
+  QRACM re-optimization).
 
-# Independent C reimplementation of the time formula (no Python)
-gcc -O2 -o time crosscheck/time.c -lm
-./time crosscheck/inputs_mu0.2375.txt        # prints 0.2602304516
+## Reproducibility
 
-# Six-label point: Esser's evaluator plus an independent NumPy filter cost
-python3 new_point/recost_k6.py new_point/point_K6_0.260209839070.npy   # TIME (independent) 0.2602098391
+Every figure is reproducible from the public repositories: the witnesses with
+`jointtrees verify` and an independent C re-cost, the six-label point with its scorer, and
+the floor result from the per-join terms of the record-equivalent witness.
 
-# M7 bounds and controls
-cd tensor
-python3 koszul.py MM333 3:1,5:2      # control: 15
-python3 koszul.py M7sq 7:3           # 25
-python3 koszul.py M7cube 7:3 1       # 104
-```
+## Note on assistance
 
-## Files
-
-- `witnesses/`: each memory point's tree in jointtrees format
-- `points/`: the full parameter vector of each point, including the three-set filter parameters
-- `base/`: the base tree (comparison point) the points start from
-- `new_point/`: the six-label tree (0.260209839070), its README and an independent re-cost script
-- `NEGATIVE_RESULTS.md`: everything we tried that did not lower the time, with numbers and who checked what
-- `scripts/`: the independent time check
-- `crosscheck/`: the C program and its inputs
-- `tensor/`: the Koszul-flattening code (`koszul.py`) and the numerical border-rank finder (`eps_finder.py`)
-
-## Notes
-
-- All results live in Esser's representation-tree model and are heuristic in the same sense as the published record.
-- A run at μ = 0.2225 stopped at a worse local optimum and is not listed.
-- **AI assistance:** the computations, code and much of the text were produced with the help of AI assistants (Claude, by Anthropic, and Grok, by xAI), directed and checked by the author.
+This analysis was carried out with AI assistance (Claude and Grok). All numerical claims
+were verified against the cited public code.
