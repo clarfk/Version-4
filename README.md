@@ -5,7 +5,7 @@ Verified computations around the best-known times for random subset sum at densi
 
 ## Result 1. Classical: 0.260209839070
 
-Esser's depth-6 tree (digits −3..3, two parts) with six label sets per filter, instead of three. Time exponent **0.260209839070**, against a three-set re-cost of the same tree of **0.2602282365**. Esser's published record with his own filters is **0.26194694** (ePrint 2026/2997). This is **our verified result, not a record**.
+Esser's depth-6 tree (digits −3..3, two parts) with six label sets per filter, instead of three. Time exponent **0.260209839070**, against a three-set re-cost of the same tree of **0.2602282365**. Esser's published record with his own filters is **0.26194694** (ePrint 2026/2997). This is **our verified result, not a record**. Whether six label sets are admissible under Howgrave-Graham–Joux style filters is the remaining caveat; the arithmetic checks do not settle it (see [`new_point/README.md`](new_point/README.md)).
 
 Details, the memory-curve points, and how to check them: [`CLASSICAL.md`](CLASSICAL.md), [`new_point/`](new_point/), and the full write-up [`paper.md`](paper.md) ([PDF](paper.pdf)). The checking-vs-output test is in [`classical_open_problem.md`](classical_open_problem.md).
 

@@ -3,7 +3,7 @@
 ## Solid results
 - Record restated at 0.2602282.
 - Six-label point at 0.2602098 (pending Esser).
-- Label-floor result explains the wall; 0.254 claim retracted.
+- Label-floor result explains the wall; the 0.254 ordinary-hashing claim is retracted (see [retraction.md](https://github.com/clarfk/subset-sum-0.2602/blob/main/retraction.md) in `clarfk/subset-sum-0.2602`).
 - Memory-tradeoff curve is the practical result that does not depend on an unproven assumption.
 
 ## Open question

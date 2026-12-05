@@ -6,7 +6,7 @@ Run with `/workspace/subsetsum/jt5venv/bin/python verify_join5.py` inside `filte
 Objection (Clark): several joins are tied at the top, so a boost at join 5 only should be swallowed by the others.
 
 Points compared (six labels, K=6, floor mode `aug`, κ=0 i.e. free):
-- **A** baseline: `ladders/j5_b0_aug_d0.npy` (identical to `results_batch1/base_aug.npy`), T = 0.2602098275
+- **A** baseline: `ladders/j5_b0_aug_d0.npy` (identical to `results_batch1/base_aug.npy`), T = 0.2602098275. This is a re-tuned copy of the six-label point, not the published witness `new_point/point_K6_0.260209839070.npy` (T = 0.2602098391). Join-3 slack is 6.1e-5 on A and 9.56e-5 on the published witness (join 3 at 0.2601143, binding term = checking).
 - **B** boosted: `ladders/j5_b0_aug_d0.0001.npy`, bonus Δ = 1e-4 added to bx and by of join 5 only, whole tree and all filter parameters re-optimised, T = 0.2600941153
 - **C** A's parameters with the join-5 bonus switched on, no re-optimisation (frozen tree)
 - **D** B's parameters with the bonus switched off
@@ -135,5 +135,5 @@ So on this memory-limited point the same pattern as §§1–4 appears: a frozen 
 **We agree with Claude on this witness, for the frozen test he actually ran.** Four joins are tied at the top (our 3, 4, 5, 6; his {2, 3, 4, 5} after a −1 index shift). A frozen free Δ = 1e-4 at one of them, including his "join 5" (our join 6) and also our join 5, cuts the time by 0. A frozen free Δ at all four tied joins cuts ≈ 1e-4. A frozen boost of any three of the four cuts only the leftover gap of the fourth (8.3e-7 when join 3 is the one left). Those are exactly his numbers.
 
 Two caveats, so the two witnesses are not mixed:
-1. This μ=0.2375 point is K=3 and memory-limited; the "join 5 alone is enough after re-opt" discussion in §§1–4 is about the unconstrained six-label point, where only **three** joins (our 4, 5, 6) are tied and join 3 has 6e-5 of slack.
+1. This μ=0.2375 point is K=3 and memory-limited; the "join 5 alone is enough after re-opt" discussion in §§1–4 is about the unconstrained six-label point, where only **three** joins (our 4, 5, 6) are tied. On the published witness (`new_point/point_K6_0.260209839070.npy`, T = 0.2602098391) join 3 sits at 0.2601143, a gap of 9.56e-5 below the top (its binding term is checking). The 6.1e-5 figure in the §§1–4 table is that same gap on the slightly different filter-target re-tuned baseline A (`ladders/j5_b0_aug_d0.npy`, T = 0.2602098275, join 3 checking 0.2601484), not on the published witness.
 2. If the tree is allowed to re-tune, a free Δ = 1e-4 at our join 5 still lowers all four tied joins on *this* witness too (cut 1.16e-4). That does not cancel Claude's frozen objection; it is the same narrower reading already adopted in §4. Whether a real filter can deliver that co-adapted re-tuning remains untested.
